@@ -29,18 +29,20 @@
 /* ---------- Gestaltungs-Variablen ---------- */
 :root {
   /* Farben */
-  --kalk: #f4f3ee;        /* Seitenhintergrund, warmes Weiß mit leichtem Grünstich */
+  --kalk: #f5f3ef;        /* Seitenhintergrund, warmes Weiß */
   --papier: #fbfaf6;      /* helle Flächen */
   --sand: #e6dac6;        /* warme Fläche */
   --sand-hell: #efe7da;
-  --salbei: #93a898;      /* gedecktes Salbeigrün */
-  --salbei-hell: #d5ded5;
-  --moos: #3d5a4d;        /* Buttons, Links */
-  --moos-dunkel: #2e463b;
-  --tinte: #24332d;       /* Fließtext */
-  --tinte-weich: #4f5d57; /* Nebentext */
+  --salbei: #a9b2aa;      /* sehr gedecktes Salbeigrau */
+  --salbei-hell: #dfe2db;
+  --moos: #4c5b54;        /* Buttons, Links – gedämpftes Graugrün */
+  --moos-dunkel: #3a4741;
+  --tinte: #2a2f2c;       /* Fließtext */
+  --tinte-weich: #575c58; /* Nebentext */
   --ton: #b67a5c;         /* zurückhaltendes Terrakotta, nur sparsam */
   --linie: #d9d6cc;
+  --knopf: #e0d6c6;        /* Kontakt-Buttons: sanfter Sandton */
+  --knopf-hover: #d2c5b1;
 
   /* Schrift */
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
@@ -168,13 +170,15 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
   padding: 0.95rem 1.5rem 0.95rem 1.25rem;
   border-radius: 999px;
   border: 0;
-  background: var(--moos);
-  color: #fff;
+  --linse-a: var(--salbei);
+  --linse-b: color-mix(in srgb, var(--ton) 45%, transparent);
+  background: var(--knopf);
+  color: var(--tinte);
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s, background-size 0.3s;
 }
-.btn:hover { background-color: var(--moos-dunkel); color: #fff; text-decoration: none; }
+.btn:hover { background-color: var(--knopf-hover); color: var(--tinte); text-decoration: none; }
 
 /* Zweiter Button: wie ein Textmarker-Strich statt einer Umrandung */
 .btn--ruhig {
@@ -253,14 +257,16 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
 .nav .nav__cta a {
   display: flex;
   align-items: center;
-  background: var(--moos);
-  color: #fff;
+  --linse-a: var(--salbei);
+  --linse-b: color-mix(in srgb, var(--ton) 45%, transparent);
+  background: var(--knopf);
+  color: var(--tinte);
   margin-left: 0.75rem;
   padding: 0.6rem 1.15rem 0.6rem 1rem;
   font-weight: 600;
   border-radius: 999px;
 }
-.nav .nav__cta a:hover { background: var(--moos-dunkel); color: #fff; }
+.nav .nav__cta a:hover { background: var(--knopf-hover); color: var(--tinte); }
 
 .menu-knopf {
   display: none;
@@ -312,7 +318,7 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
   .nav li:not(.nav__cta) a[aria-current="page"]::after,
   .nav li:not(.nav__cta) a[aria-current="page"]:hover::after { transform: translateY(-50%) scale(1); }
   .nav .nav__cta a { margin: 1rem 0 0; justify-content: center; font-family: var(--sans); font-size: 1.05rem; padding: 1rem; border: 0; }
-  .nav .nav__cta a:hover { color: #fff; }
+  .nav .nav__cta a:hover { color: var(--tinte); }
 }
 
 @media (max-width: 420px) {
@@ -322,7 +328,7 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
 /* ---------- Abschnitte ---------- */
 .abschnitt { padding-block: var(--abstand); }
 .abschnitt--sand { background: var(--sand-hell); }
-.abschnitt--salbei { background: var(--salbei-hell); }
+.abschnitt--salbei { background: #e9e5dd; } /* warmes Hellgrau statt Grünfläche */
 .abschnitt--eng { padding-block: calc(var(--abstand) * 0.6); }
 
 .abschnitt__kopf { max-width: 44rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
@@ -345,26 +351,26 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
 .linsen {
   position: relative;
   width: 100%;
-  max-width: 34rem;
-  aspect-ratio: 1.32;
+  max-width: 37rem;
+  aspect-ratio: 1.05;
   margin-inline: auto;
 }
 .linse {
   position: absolute;
   top: 0;
-  width: 76%;
-  aspect-ratio: 1;
+  width: 80%;
+  aspect-ratio: 0.84;
   border-radius: 50%;
   overflow: hidden;
 }
-.linse--bild { left: 0; background: var(--sand); }
-.linse--bild img { width: 100%; height: 100%; object-fit: cover; }
+.linse--bild { left: 6%; background: var(--sand); }
+.linse--bild img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
 .linse--farbe {
   right: 0;
   top: 0;
   background: var(--salbei);
   mix-blend-mode: multiply;
-  opacity: 0.72;
+  opacity: 0.4;
 }
 .linse__platzhalter {
   position: absolute;
@@ -384,14 +390,14 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
   .linsen--animiert .linse--bild { animation: linse-links 1.4s cubic-bezier(.2, .7, .2, 1) both; }
   .linsen--animiert .linse--farbe { animation: linse-rechts 1.4s cubic-bezier(.2, .7, .2, 1) both; }
   @keyframes linse-links { from { transform: translateX(14%); } to { transform: none; } }
-  @keyframes linse-rechts { from { transform: translateX(-14%); opacity: 0; } to { transform: none; opacity: 0.72; } }
+  @keyframes linse-rechts { from { transform: translateX(-14%); opacity: 0; } to { transform: none; opacity: 0.4; } }
 }
 
 /* ---------- Startseite: Hero ---------- */
 .hero { padding-block: clamp(2.5rem, 6vw, 5.5rem) var(--abstand); }
 .hero__inner {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
 }
@@ -440,11 +446,9 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
   width: 1.4rem;
   height: 1.4rem;
   border-radius: 50%;
-  background: var(--kalk);
+  background: var(--salbei-hell);
   border: 1.5px solid var(--moos);
 }
-.weg li:nth-child(2)::before { background: var(--salbei-hell); }
-.weg li:nth-child(3)::before { background: var(--moos); }
 .weg h3 { margin-bottom: 0.35em; }
 .weg p { color: var(--tinte-weich); margin: 0; }
 
@@ -467,6 +471,17 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
   color: var(--moos-dunkel);
 }
 .gedanke p { max-width: none; margin: 0; }
+
+/* Foto vom Praxisraum – Blattform wie die Kostenkarten */
+.praxisbild { margin: clamp(2.5rem, 6vw, 4.5rem) 0 0; }
+.praxisbild img {
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+  object-position: center 62%;
+  border-radius: 2.75rem 6px;
+}
+@media (max-width: 700px) { .praxisbild img { aspect-ratio: 4 / 3; } }
 
 /* ---------- Schwerpunkte ---------- */
 .themen {
@@ -508,6 +523,18 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
   box-shadow: 0.32rem 0 0 color-mix(in srgb, var(--sand) 85%, transparent);
 }
 
+/* Behandlungsspektrum (Startseite) */
+.spektrum {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 6vw, 5rem);
+}
+.spektrum .weitere-themen { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.spektrum h3 { margin-top: 0.6rem; }
+@media (max-width: 760px) { .spektrum { grid-template-columns: 1fr; } }
+
+.unterzeile { font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--tinte-weich); margin-top: 0.6rem; }
+
 /* ---------- Über-mich-Teaser / Porträt ---------- */
 .portrait-reihe {
   display: grid;
@@ -522,7 +549,7 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
   overflow: hidden;
   background: var(--sand);
 }
-.portrait img { width: 100%; height: 100%; object-fit: cover; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .portrait .linse__platzhalter { border-radius: inherit; }
 @media (max-width: 760px) {
   .portrait-reihe { grid-template-columns: 1fr; }
@@ -632,9 +659,9 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
 .hinweis p + p { margin-top: 0.6em; }
 
 /* ---------- Kontaktband (auf jeder Seite unten) ---------- */
-.kontaktband { background: var(--moos); color: #eef2ee; }
+.kontaktband { background: var(--moos); color: #f0f0ec; }
 .kontaktband h2 { color: #fff; }
-.kontaktband p { color: #dce5de; }
+.kontaktband p { color: #e2e3de; }
 .kontaktband__inner {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
