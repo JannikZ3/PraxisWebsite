@@ -12,7 +12,7 @@ $absender   = 'formular@example.de';
 $betreff    = 'Neue Anfrage über die Praxis-Website';
 
 function zurueck($status) {
-    header('Location: kontakt.html?status=' . $status . '#inhalt', true, 303);
+    header('Location: index.html?status=' . $status . '#kontakt', true, 303);
     exit;
 }
 

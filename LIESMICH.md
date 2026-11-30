@@ -1,7 +1,8 @@
 # Praxis-Webseite – Kurzanleitung
 
 ## Dateien
-- `index.html`, `ueber-mich.html`, `therapieangebot.html`, `ablauf-kosten.html`, `kontakt.html` – die Seiten
+- `index.html` – die gesamte Website als eine durchgehende Seite (Über mich, Therapieangebot, Ablauf und Kosten, Kontakt)
+- `ueber-mich.html`, `therapieangebot.html`, `ablauf-kosten.html`, `kontakt.html` – nur Weiterleitungen auf den jeweiligen Abschnitt
 - `impressum.html`, `datenschutz.html` – **Vorlagen**, unbedingt vollständig prüfen/ergänzen
 - `kontakt.php` – verschickt das Kontaktformular per E-Mail (oben die zwei Adressen eintragen)
 - `assets/css/style.css` – Gestaltung (Farben ganz oben unter `:root`)
@@ -26,6 +27,6 @@ Einfach `index.html` im Browser öffnen. Das Formular funktioniert erst auf dem 
 ## Hochladen zu IONOS (Webhosting)
 0. **Vorher** in allen HTML-Dateien die Zeile `<meta name="robots" content="noindex, nofollow">` (Testphase) löschen, sonst findet Google die Seite nicht.
 1. Im IONOS-Kundenbereich unter *Hosting → SFTP & SSH* einen SFTP-Zugang anlegen.
-2. Mit FileZilla verbinden und **den gesamten Ordnerinhalt** (ohne `LIESMICH.md`) in das Webspace-Verzeichnis hochladen.
+2. Mit FileZilla verbinden und **den gesamten Ordnerinhalt** (ohne `LIESMICH.md` und die `PHOTO-…jpg`-Originale) in das Webspace-Verzeichnis hochladen.
 3. Unter *Domains & SSL* die Domain auf dieses Verzeichnis zeigen lassen und das SSL-Zertifikat aktivieren.
 4. Formular einmal testen.

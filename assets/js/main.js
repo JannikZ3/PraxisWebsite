@@ -14,6 +14,10 @@
     knopf.addEventListener("click", function () {
       setzen(knopf.getAttribute("aria-expanded") !== "true");
     });
+    // Nach dem Antippen eines Menüpunkts Menü schließen (Sprung innerhalb der Seite)
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setzen(false);
+    });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("ist-offen")) {
         setzen(false);
@@ -33,7 +37,27 @@
     window.addEventListener("scroll", pruefen, { passive: true });
   }
 
-  // Rückmeldung nach dem Absenden des Kontaktformulars (kontakt.html?status=...)
+  // Menüpunkt des gerade sichtbaren Kapitels markieren
+  var punkte = Array.prototype.map.call(document.querySelectorAll('.nav a[href^="#"]'), function (link) {
+    return { link: link, ziel: document.getElementById(link.getAttribute("href").slice(1)) };
+  }).filter(function (p) { return p.ziel; });
+  if (punkte.length) {
+    var markieren = function () {
+      var aktiv = punkte[0];
+      punkte.forEach(function (p) {
+        if (p.ziel.getBoundingClientRect().top <= window.innerHeight * 0.35) aktiv = p;
+      });
+      punkte.forEach(function (p) {
+        if (p === aktiv) p.link.setAttribute("aria-current", "true");
+        else p.link.removeAttribute("aria-current");
+      });
+    };
+    markieren();
+    window.addEventListener("scroll", markieren, { passive: true });
+    window.addEventListener("resize", markieren);
+  }
+
+  // Rückmeldung nach dem Absenden des Kontaktformulars (index.html?status=...)
   var status = new URLSearchParams(window.location.search).get("status");
   if (status) {
     var meldung = document.getElementById("meldung-" + (status === "ok" ? "ok" : "fehler"));

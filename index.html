@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Psychotherapie [Vorname Nachname] | Privatpraxis für Verhaltenstherapie</title>
-  <meta name="description" content="Privatpraxis für psychologische Psychotherapie (Verhaltenstherapie): Depressionen, Angst- und Zwangsstörungen, Burnout, persönliche Krisen und Lebensübergänge.">
+  <meta name="description" content="Privatpraxis für psychologische Psychotherapie (Verhaltenstherapie): Einzeltherapie für Erwachsene in Berlin-Schmargendorf.">
   <meta name="theme-color" content="#f4f3ee">
   <!-- TESTPHASE: verhindert, dass Google die Testversion findet. Vor dem Livegang auf IONOS diese Zeile löschen. -->
   <meta name="robots" content="noindex, nofollow">
@@ -18,7 +18,7 @@
 
   <header class="kopf">
     <div class="container kopf__inner">
-      <a class="marke" href="index.html" aria-label="Startseite: Privatpraxis für Psychotherapie [Vorname Nachname]">
+      <a class="marke" href="#start" aria-label="Startseite: Privatpraxis für Psychotherapie [Vorname Nachname]">
         <svg class="marke__zeichen" viewBox="0 0 52 34" aria-hidden="true" focusable="false">
           <circle cx="17" cy="17" r="15.5" fill="#e6dac6"/>
           <circle cx="35" cy="17" r="15.5" fill="#93a898" style="mix-blend-mode:multiply" opacity=".8"/>
@@ -34,11 +34,11 @@
       </button>
       <nav class="nav" id="hauptnavigation" aria-label="Hauptnavigation">
         <ul>
-          <li><a href="index.html" aria-current="page">Startseite</a></li>
-          <li><a href="ueber-mich.html">Über mich</a></li>
-          <li><a href="therapieangebot.html">Therapieangebot</a></li>
-          <li><a href="ablauf-kosten.html">Ablauf und Kosten</a></li>
-          <li class="nav__cta"><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="#start" aria-current="true">Startseite</a></li>
+          <li><a href="#ueber-mich">Über mich</a></li>
+          <li><a href="#therapieangebot">Therapieangebot</a></li>
+          <li><a href="#ablauf-kosten">Ablauf und Kosten</a></li>
+          <li class="nav__cta"><a href="#kontakt">Kontakt</a></li>
         </ul>
       </nav>
     </div>
@@ -46,16 +46,16 @@
 
   <main id="inhalt">
 
-    <section class="hero">
+    <!-- ===== Startseite ===== -->
+    <section class="hero" id="start">
       <div class="container hero__inner">
         <div class="hero__text">
-          <h1><span class="h1__gruss">Herzlich Willkommen</span> in meiner Privatpraxis für Psychotherapie in Berlin&#8209;Schmagendorf.</h1>
-          <p class="lead">Ich bin <span class="ph">[Vorname Nachname]</span>, psychologische Psychotherapeutin mit Schwerpunkt Verhaltenstherapie. Ich begleite Erwachsene durch schwierige Lebensphasen und verbinde dabei ein echtes Interesse an Ihrer Geschichte mit wissenschaftlich fundierten Methoden.</p>
+          <h1><span class="h1__gruss">Herzlich Willkommen</span> <span class="h1__zeile">in meiner Privatpraxis für Psychotherapie in Berlin&#8209;Schmargendorf</span></h1>
+          <p class="lead">Ich bin <span class="ph">[Vorname Nachname]</span>, psychologische Psychotherapeutin. In meiner Praxis biete ich Verhaltenstherapie für Erwachsene im Einzelsetting an.</p>
+          <p class="lead">Gerne können Sie mit mir unverbindlich Kontakt aufnehmen.</p>
           <div class="btn-reihe">
-            <a class="btn" href="kontakt.html">Kontakt aufnehmen</a>
-            <a class="btn btn--ruhig" href="therapieangebot.html">Mein Ansatz</a>
+            <a class="btn" href="#kontakt">Termin anfragen</a>
           </div>
-          <p class="hero__ort">Für privat Versicherte, Beihilfeberechtigte, Selbstzahlende und gesetzlich Versicherte im Kostenerstattungsverfahren.</p>
         </div>
         <div class="linsen linsen--animiert" aria-hidden="true">
           <div class="linse linse--bild">
@@ -66,41 +66,127 @@
       </div>
     </section>
 
-    <section class="abschnitt abschnitt--sand" aria-labelledby="weg-titel">
+    <!-- ===== Über mich ===== -->
+    <div class="kapitel" id="ueber-mich">
+    <section class="abschnitt abschnitt--sand" aria-labelledby="ich-titel">
       <div class="container">
-        <div class="abschnitt__kopf">
-          <h2 id="weg-titel">Psychotherapie, die Ihre persönliche Geschichte in den Mittelpunkt stellt.</h2>
-          <p>In schwierigen Lebensphasen, bei psychischen Belastungen oder wenn vertraute Wege nicht mehr weiterführen, kann es hilfreich sein, innezuhalten. Ich biete Ihnen einen geschützten Raum, in dem Sie sich mit Ihren Gedanken und Gefühlen offen zeigen können, ohne Bewertung und in Ihrem eigenen Tempo.</p>
+        <h2 class="kapitel__titel" id="ich-titel">Über mich</h2>
+        <div class="portrait-reihe">
+          <div class="portrait">
+            <img src="assets/img/portrait.jpg" alt="Porträt der Psychotherapeutin" width="900" height="975" loading="lazy">
+          </div>
+          <div>
+            <h3 class="titel">Menschen verstehen heißt auch, ihre Geschichte verstehen.</h3>
+            <p class="lead">Ich bin <span class="ph">[Vorname Nachname]</span>, psychologische Psychotherapeutin mit Schwerpunkt Verhaltenstherapie.</p>
+            <p>Mich interessiert, was Menschen geprägt hat, welche Erfahrungen sie mitbringen und wie diese ihre Sicht auf sich selbst, andere und die Welt beeinflussen.</p>
+          </div>
         </div>
-        <ol class="weg">
-          <li>
-            <h3>Verstehen</h3>
-            <p>Ihre Geschichte, Ihre Prägungen und Ihre individuellen Bedürfnisse.</p>
-          </li>
-          <li>
-            <h3>Neue Wege finden</h3>
-            <p>Eigene Ressourcen stärken und hilfreiche Strategien entwickeln.</p>
-          </li>
-          <li>
-            <h3>Veränderung ermöglichen</h3>
-            <p>Schritt für Schritt mehr Handlungsspielraum gewinnen.</p>
-          </li>
-        </ol>
       </div>
     </section>
 
-    <section class="abschnitt abschnitt--eng" aria-label="Gedanke">
+    <section class="abschnitt abschnitt--salbei" aria-labelledby="werdegang-titel">
+      <div class="container spalten">
+        <div><h3 class="titel" id="werdegang-titel">Qualifikation und Werdegang</h3></div>
+        <div>
+          <ul class="kontaktdaten">
+            <li><strong>seit 2026</strong>Tätigkeit in eigener psychotherapeutischer Privatpraxis</li>
+            <li><strong>2023 – 2026</strong>Psychologische Psychotherapeutin in der Praxis für Verhaltenstherapie Tyszkiewicz</li>
+            <li><strong>seit 2023</strong>Zusatzqualifikation in Gruppenpsychotherapie, Schwerpunkt Verhaltenstherapie</li>
+            <li><strong>2023</strong>Approbation als Psychologische Psychotherapeutin mit Fachkunde in Verhaltenstherapie (VT)</li>
+            <li><strong>2021</strong>Psychologische Psychotherapeutin i. A. an der Hochschulambulanz für Psychotherapie und Psychodiagnostik der Humboldt-Universität zu Berlin (Spezialambulanz für Angststörungen)</li>
+            <li><strong>2020 – 2023</strong>Ambulante Behandlungen an der Berliner Akademie für Psychotherapie (BAP) als Psychologische Psychotherapeutin i. A.</li>
+            <li><strong>2019 – 2020</strong>Psychologische Psychotherapeutin i. A. im Vivantes Humboldt-Klinikum (Zentrum für affektive Störungen und ABS-Station für akute vorübergehende psychotische, bipolare und schizoaffektive Störungen)</li>
+            <li><strong>2018 – 2023</strong>Staatlich anerkannte Ausbildung zur Psychologischen Psychotherapeutin, Schwerpunkt Verhaltenstherapie</li>
+            <li><strong>2016 – 2018</strong>Master of Science in Klinischer Psychologie und Psychotherapie</li>
+            <li><strong>2013 – 2016</strong>Bachelor of Science in Psychologie</li>
+          </ul>
+          <h4>Mitgliedschaften</h4>
+          <p>Mitglied der Landespsychotherapeutenkammer Berlin und der Deutschen Psychotherapeuten Vereinigung (DPtV).</p>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ===== Therapieangebot ===== -->
+    <div class="kapitel" id="therapieangebot">
+    <section class="abschnitt" aria-labelledby="therapie-titel">
       <div class="container">
-        <blockquote class="gedanke">
-          <p>Unsere Erfahrungen prägen die Brille, durch die wir uns selbst, andere Menschen und die Welt betrachten. Gemeinsam können wir erkunden, wie diese Perspektive entstanden ist, und wo neue Sichtweisen möglich werden.</p>
-        </blockquote>
+        <h2 class="kapitel__titel" id="therapie-titel">Therapieangebot</h2>
+        <div class="spalten">
+          <div><h3 class="titel">Psychotherapie, die Ihre persönliche Geschichte in den Mittelpunkt stellt.</h3></div>
+          <div>
+            <p class="lead">Unsere Erfahrungen prägen die Brille, durch die wir uns selbst, andere Menschen und die Welt betrachten. Gemeinsam können wir erkunden, wie diese Perspektiven entstanden sind, welche Muster uns heute beeinflussen und wo neue Sichtweisen möglich werden.</p>
+            <p>In schwierigen Lebensphasen, bei psychischen Belastungen oder wenn vertraute Wege nicht mehr weiterführen, kann es hilfreich sein, innezuhalten. Ich biete Ihnen einen geschützten Raum, um sich mit Ihren Gedanken, Gefühlen und persönlichen Erfahrungen auseinanderzusetzen – in Ihrem eigenen Tempo und in einer wertschätzenden Atmosphäre.</p>
+          </div>
+        </div>
+        <ol class="weg">
+          <li>
+            <h4>Verstehen</h4>
+            <p>Ihre Geschichte, Ihre Prägungen und Ihre individuellen Bedürfnisse.</p>
+          </li>
+          <li>
+            <h4>Neue Wege finden</h4>
+            <p>Eigene Ressourcen stärken und hilfreiche Strategien entwickeln.</p>
+          </li>
+          <li>
+            <h4>Veränderung ermöglichen</h4>
+            <p>Schritt für Schritt mehr Handlungsspielraum gewinnen.</p>
+          </li>
+        </ol>
         <figure class="praxisbild">
           <img src="assets/img/praxis-raum.jpg" alt="Behandlungsraum der Praxis mit zwei hellen Sesseln, einem runden Holztisch und einer Bogenlampe" width="1600" height="1200" loading="lazy">
         </figure>
       </div>
     </section>
 
-    <section class="abschnitt" aria-labelledby="themen-titel">
+    <section class="abschnitt abschnitt--sand" aria-labelledby="methoden-titel">
+      <div class="container">
+        <div class="abschnitt__kopf">
+          <h3 class="titel" id="methoden-titel">Integrativ und wissenschaftlich fundiert</h3>
+          <p>Meine psychotherapeutische Arbeit basiert auf der kognitiven Verhaltenstherapie und verbindet bewährte Methoden mit Elementen moderner therapeutischer Ansätze:</p>
+        </div>
+        <ul class="methoden">
+          <li class="methode">
+            <h4>Kognitive Verhaltenstherapie</h4>
+            <p>Den Zusammenhang von Gedanken, Gefühlen und Verhalten verstehen und gezielt verändern.</p>
+          </li>
+          <li class="methode">
+            <h4>Schematherapie</h4>
+            <p>Früh entstandene Erlebens- und Verhaltensmuster verstehen, die dahinterliegenden Bedürfnisse erkunden und einen hilfreichen Umgang mit inneren Anteilen entwickeln.</p>
+          </li>
+          <li class="methode">
+            <h4>Dialektisch-Behaviorale Therapie (DBT)</h4>
+            <p>Mit intensiven Gefühlen und Anspannung umgehen lernen, unterschiedliche Perspektiven miteinander verbinden und neue Wege finden.</p>
+          </li>
+          <li class="methode">
+            <h4>Expositionstherapie</h4>
+            <p>Sich schrittweise gefürchteten Situationen stellen, neue Erfahrungen machen und lernen, mit aufkommenden Gefühlen und Anspannungen umzugehen.</p>
+          </li>
+        </ul>
+        <p class="methoden__schluss">Die Auswahl der Methoden richtet sich nach Ihren Anliegen, Bedürfnissen und der therapeutischen Indikation. Dabei entscheiden wir gemeinsam, was für Sie passend und hilfreich ist.</p>
+      </div>
+    </section>
+
+    <section class="abschnitt" aria-label="Haltung und Beziehung">
+      <div class="container">
+        <div class="spalten">
+          <div><h3 class="titel">Transkulturelle Perspektive</h3></div>
+          <div>
+            <p>Unterschiedliche kulturelle Prägungen, Identitäten, Wertevorstellungen und Lebenswelten finden in meiner therapeutischen Arbeit ebenso Berücksichtigung wie persönliche Erfahrungen, Bedürfnisse und Ressourcen.</p>
+            <p>Die Behandlung orientiert sich stets an Ihrer individuellen Lebensgeschichte und Ihrem persönlichen Lebenskontext.</p>
+          </div>
+        </div>
+        <div class="spalten spalten--folgt">
+          <div><h3 class="titel">Eine vertrauensvolle therapeutische Beziehung</h3></div>
+          <div>
+            <p>Eine offene und vertrauensvolle Zusammenarbeit ist für mich die Grundlage der Psychotherapie. Mir ist wichtig, einen Raum zu schaffen, in dem auch schwierige Gedanken, belastende Gefühle und unterschiedliche, manchmal widersprüchliche innere Erfahrungen Platz haben. Dabei begegne ich Ihnen mit einer wertschätzenden, offenen und nicht verurteilenden Haltung.</p>
+            <p>Veränderung braucht Zeit. Wir orientieren uns an Ihrem Tempo und erarbeiten gemeinsam konkrete Schritte, die Sie in Ihrem Alltag unterstützen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt--salbei" id="behandlungsspektrum" aria-labelledby="themen-titel">
       <div class="container spektrum">
         <div>
           <h2 id="themen-titel">Behandlungsspektrum</h2>
@@ -127,43 +213,162 @@
         </div>
       </div>
     </section>
+    </div>
 
-    <section class="abschnitt abschnitt--salbei" aria-labelledby="ich-titel">
-      <div class="container portrait-reihe">
-        <div class="portrait">
-          <img src="assets/img/portrait.jpg" alt="Porträt der Psychotherapeutin" width="900" height="975" loading="lazy">
+    <!-- ===== Ablauf und Kosten ===== -->
+    <div class="kapitel" id="ablauf-kosten">
+    <section class="abschnitt" aria-labelledby="ablauf-titel">
+      <div class="container">
+        <h2 class="kapitel__titel" id="ablauf-titel">Ablauf und Kosten</h2>
+        <p class="lead kapitel__lead">Damit Sie vorab wissen, was Sie erwartet und ob mein Angebot zu Ihrer Versicherungssituation passt.</p>
+        <div class="spalten">
+          <div>
+            <h3 class="titel">Der Weg in die Psychotherapie</h3>
+            <p>Der Beginn einer Psychotherapie ist ein persönlicher Schritt. Hier finden Sie einen Überblick darüber, wie der Weg in die Behandlung abläuft.</p>
+          </div>
+        <ol class="schritte">
+          <li>
+            <div>
+              <h4>Kontaktaufnahme</h4>
+              <p>Sie nehmen unverbindlich Kontakt mit mir auf. Wir klären erste Fragen und vereinbaren einen Termin.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h4>Kostenklärung</h4>
+              <p>Sie klären die Kostenübernahme mit Ihrer Versicherung oder Beihilfe. Alternativ können Sie die Kosten selbst tragen.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h4>Erstgespräch</h4>
+              <p>Wir lernen uns kennen, besprechen Ihr Anliegen und schauen gemeinsam, ob eine Psychotherapie für Ihr Anliegen passend ist.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h4>Probatorische Sitzungen und Diagnostik</h4>
+              <p>Wir nehmen uns Zeit, Ihre Beschwerden und Lebenssituation genauer zu verstehen, Therapieziele zu entwickeln und zu prüfen, ob eine Zusammenarbeit für beide Seiten passt.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h4>Beginn der Psychotherapie</h4>
+              <p>Gemeinsam entwickeln wir einen individuellen Behandlungsplan und beginnen die therapeutische Arbeit.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h4>Therapieverlauf und Abschluss</h4>
+              <p>Wir reflektieren regelmäßig die Fortschritte und passen die Behandlung bei Bedarf an. Ziel ist es, hilfreiche Strategien zu festigen und Ihre Selbstständigkeit zu stärken.</p>
+            </div>
+          </li>
+        </ol>
         </div>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt--sand" id="kosten" aria-labelledby="kostentitel">
+      <div class="container">
+        <div class="abschnitt__kopf">
+          <h3 class="titel" id="kostentitel">Kosten und Kostenerstattung</h3>
+          <p>Mein Angebot richtet sich an privat Versicherte, Beihilfeberechtigte und Selbstzahlende. Gesetzlich Versicherte können unter bestimmten Voraussetzungen das Kostenerstattungsverfahren nutzen.</p>
+        </div>
+        <div class="kosten">
+          <article class="kosten__karte">
+            <h4>Privat Versicherte</h4>
+            <p>Die Abrechnung erfolgt nach der Gebührenordnung für Psychotherapeut:innen bzw. für Ärzt:innen (GOP/GOÄ). Die Kostenübernahme richtet sich nach Ihrem individuellen Versicherungsvertrag. Bitte informieren Sie sich vor Behandlungsbeginn bei Ihrer Versicherung.</p>
+          </article>
+          <article class="kosten__karte">
+            <h4>Beihilfeberechtigte</h4>
+            <p>Für Beihilfeberechtigte gelten die jeweiligen Beihilfevorschriften. Bitte klären Sie Voraussetzungen und Umfang der Kostenübernahme vorab mit Ihrer Beihilfestelle.</p>
+          </article>
+          <article class="kosten__karte">
+            <h4>Gesetzlich Versicherte</h4>
+            <p>Unter bestimmten Voraussetzungen können Sie eine ambulante Psychotherapie im Kostenerstattungsverfahren beantragen. Ob die Kosten übernommen werden, entscheidet Ihre Krankenkasse im Einzelfall. Die Voraussetzungen sollten vor Beginn der Behandlung geklärt werden.</p>
+          </article>
+          <article class="kosten__karte">
+            <h4>Selbstzahlende</h4>
+            <p>Die Abrechnung erfolgt nach der Gebührenordnung für Psychotherapeut:innen bzw. für Ärzt:innen (GOP/GOÄ).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ===== Kontakt ===== -->
+    <section class="abschnitt kapitel" id="kontakt" aria-labelledby="kontakt-titel">
+      <div class="container">
+        <h2 class="kapitel__titel" id="kontakt-titel">Kontakt</h2>
+        <p class="lead kapitel__lead">Schreiben Sie mir eine kurze Nachricht. Ein paar Sätze zu Ihrem Anliegen genügen, alles Weitere besprechen wir persönlich.</p>
+      </div>
+      <div class="container kontakt-raster">
         <div>
-          <h2 id="ich-titel">Menschen verstehen heißt auch, ihre Geschichte verstehen.</h2>
-          <p>Meine eigene Lebensgeschichte und Migrationserfahrung haben meinen Blick auf Menschen geprägt: auf Zugehörigkeit, auf Veränderung und darauf, was es heißt, sich zwischen verschiedenen Welten einen eigenen Platz zu schaffen.</p>
-          <p>Deshalb interessiert mich, was Sie mitbringen, statt Sie vorschnell einzuordnen.</p>
-          <div class="btn-reihe">
-            <a class="btn btn--ruhig" href="ueber-mich.html">Mehr über mich</a>
+          <ul class="kontaktdaten">
+            <li><strong>Adresse</strong><span class="ph">[Straße Hausnummer]</span><br><span class="ph">[PLZ Ort]</span><br><a href="https://www.openstreetmap.org/" rel="noopener">Auf der Karte ansehen</a></li>
+            <li><strong>Telefon</strong><a href="tel:+49000000000"><span class="ph">[Telefonnummer]</span></a><br><span class="muted">Telefonische Sprechzeit: <span class="ph">[z. B. Di und Do, 12:00 bis 12:30 Uhr]</span></span></li>
+            <li><strong>E-Mail</strong><a href="mailto:kontakt@example.de"><span class="ph">[E-Mail-Adresse]</span></a></li>
+            <li><strong>Freie Therapieplätze</strong><span class="ph">[z. B. Aktuell sind wieder Erstgespräche möglich.]</span></li>
+            <li><strong>Erreichbarkeit</strong><span class="ph">[z. B. 5 Minuten von U-Bahn ..., Praxis im 2. OG, mit Aufzug]</span></li>
+          </ul>
+
+          <div class="krise">
+            <h3>In einer akuten Krise</h3>
+            <p>Ich kann keine Notfallversorgung anbieten. Wenn Sie sich in einer akuten Krise befinden, wenden Sie sich bitte an den ärztlichen Bereitschaftsdienst unter <a href="tel:116117">116 117</a>, die nächste psychiatrische Klinik oder im Notfall an <a href="tel:112">112</a>. Die Telefonseelsorge ist rund um die Uhr erreichbar: <a href="tel:08001110111">0800 111 0 111</a>.</p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="abschnitt" aria-labelledby="kosten-titel">
-      <div class="container spalten">
-        <div><h2 id="kosten-titel">Ablauf und Kosten</h2></div>
         <div>
-          <p class="lead">Behandelt werden privat Versicherte, Beihilfeberechtigte und Selbstzahlende. Gesetzlich Versicherte können unter bestimmten Voraussetzungen das Kostenerstattungsverfahren nutzen.</p>
-          <p>Wie der Weg vom ersten Kontakt bis zum Therapiebeginn aussieht und was Sie vorab mit Ihrer Versicherung klären sollten, lesen Sie auf der Seite zu Ablauf und Kosten.</p>
-          <a class="btn btn--ruhig" href="ablauf-kosten.html">Ablauf und Kosten ansehen</a>
-        </div>
-      </div>
-    </section>
+          <form class="formular" action="kontakt.php" method="post">
+            <div class="meldung meldung--ok" id="meldung-ok" role="status" hidden>Vielen Dank, Ihre Nachricht wurde gesendet. Ich melde mich in den nächsten Werktagen bei Ihnen.</div>
+            <div class="meldung meldung--fehler" id="meldung-fehler" role="alert" hidden>Ihre Nachricht konnte nicht gesendet werden. Bitte prüfen Sie Ihre Angaben oder schreiben Sie mir direkt eine E-Mail.</div>
 
-    <section class="abschnitt kontaktband" aria-labelledby="kontaktband-titel">
-      <div class="container kontaktband__inner">
-        <div>
-          <h2 id="kontaktband-titel">Der erste Schritt darf klein sein.</h2>
-          <p>Schreiben Sie mir eine kurze Nachricht oder rufen Sie an. Ich melde mich in der Regel innerhalb weniger Werktage bei Ihnen zurück.</p>
-        </div>
-        <div class="btn-reihe">
-          <a class="btn" href="kontakt.html">Kontakt aufnehmen</a>
-          <a class="btn btn--ruhig" href="tel:+49000000000">Anrufen</a>
+            <h3>Nachricht schreiben</h3>
+
+            <div class="felder-zwei">
+              <div class="feld">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" autocomplete="name" required>
+              </div>
+              <div class="feld">
+                <label for="email">E-Mail</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+              </div>
+            </div>
+
+            <div class="feld">
+              <label for="telefon">Telefon <span class="optional">(optional)</span></label>
+              <input type="tel" id="telefon" name="telefon" autocomplete="tel">
+            </div>
+
+            <fieldset class="feld">
+              <legend>Wie sind Sie versichert?</legend>
+              <div class="auswahl">
+                <label><input type="radio" name="versicherung" value="Privat versichert" required> Privat versichert</label>
+                <label><input type="radio" name="versicherung" value="Beihilfeberechtigt"> Beihilfeberechtigt</label>
+                <label><input type="radio" name="versicherung" value="Selbstzahlend"> Selbstzahlend</label>
+                <label><input type="radio" name="versicherung" value="Gesetzlich (Kostenerstattung)"> Gesetzlich (Kostenerstattung)</label>
+              </div>
+            </fieldset>
+
+            <div class="feld">
+              <label for="nachricht">Ihre Nachricht</label>
+              <textarea id="nachricht" name="nachricht" required></textarea>
+              <p class="feld-hilfe">Bitte schreiben Sie hier nur kurz, worum es geht. Ausführliche persönliche oder gesundheitliche Details besprechen wir lieber im Gespräch.</p>
+            </div>
+
+            <div class="honig" aria-hidden="true">
+              <label for="website">Bitte leer lassen</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="einwilligung">
+              <input type="checkbox" name="einwilligung" value="ja" required>
+              <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span>
+            </label>
+
+            <button class="btn" type="submit">Nachricht senden</button>
+          </form>
         </div>
       </div>
     </section>
