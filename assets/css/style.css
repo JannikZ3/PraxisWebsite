@@ -41,18 +41,21 @@
   --tinte-weich: #575c58; /* Nebentext */
   --ton: #b67a5c;         /* zurückhaltendes Terrakotta, nur sparsam */
   --linie: #d9d6cc;
+  --doctolib: #0b6cb8;     /* Doctolib-Buttons */
+  --doctolib-hover: #09589a;
   --knopf: #e0d6c6;        /* Kontakt-Buttons: sanfter Sandton */
   --knopf-hover: #d2c5b1;
 
   /* Schrift */
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --klein-titel: clamp(1.08rem, 1.2vw, 1.18rem); /* kleinste Überschrift, überall gleich */
   --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Maße */
   --breite: 72rem;
   --text-breite: 38rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
-  --abstand: clamp(4rem, 9vw, 7.5rem);
+  --abstand: clamp(2.25rem, 4.2vw, 3.5rem);
   --radius: 6px;
 }
 
@@ -72,8 +75,8 @@ body {
   background: var(--kalk);
   color: var(--tinte);
   font-family: var(--sans);
-  font-size: clamp(1.0625rem, 0.4vw + 1rem, 1.1875rem);
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.55;
   text-rendering: optimizeLegibility;
 }
 
@@ -101,9 +104,9 @@ h1 { font-size: clamp(2.4rem, 5.2vw, 4.1rem); font-variation-settings: "opsz" 72
 h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); font-variation-settings: "opsz" 48; }
 h3 { font-size: clamp(1.3rem, 1.6vw, 1.55rem); font-variation-settings: "opsz" 24; font-weight: 450; }
 
-h4 { font-size: clamp(1.25rem, 1.5vw, 1.45rem); font-variation-settings: "opsz" 24; font-weight: 450; }
+h4 { font-size: var(--klein-titel); font-variation-settings: "opsz" 24; font-weight: 450; }
 
-p { margin: 0 0 1.1em; max-width: var(--text-breite); }
+p { margin: 0 0 0.8em; max-width: var(--text-breite); }
 
 .skip-link {
   position: absolute;
@@ -126,7 +129,7 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
 
 .lead {
   font-family: var(--serif);
-  font-size: clamp(1.2rem, 1.3vw + 0.9rem, 1.5rem);
+  font-size: clamp(1.08rem, 0.3vw + 1rem, 1.18rem);
   line-height: 1.5;
   color: var(--tinte);
   font-variation-settings: "opsz" 20;
@@ -170,7 +173,7 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
-  padding: 0.95rem 1.5rem 0.95rem 1.25rem;
+  padding: 0.8rem 1.35rem 0.8rem 1.1rem;
   border-radius: 999px;
   border: 0;
   --linse-a: var(--salbei);
@@ -182,6 +185,17 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
   transition: background-color 0.2s, color 0.2s, background-size 0.3s;
 }
 .btn:hover { background-color: var(--knopf-hover); color: var(--tinte); text-decoration: none; }
+
+/* Doctolib: gleiche Form wie .btn, aber blau */
+.btn--doctolib { --linse-a: #fff; --linse-b: rgba(255, 255, 255, .45); background: var(--doctolib); color: #fff; }
+.btn--doctolib:hover { background-color: var(--doctolib-hover); color: #fff; }
+.btn--gross { font-size: 1.15rem; padding: 1.1rem 1.9rem 1.1rem 1.6rem; }
+.kontakt-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: 1.75rem; }
+.kontakt-kopf .kapitel__lead { margin: 0; flex: 1 1 22rem; }
+.hero .btn-reihe { gap: 0.75rem 1rem; }
+
+/* Nur für Screenreader */
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Zweiter Button: wie ein Textmarker-Strich statt einer Umrandung */
 .btn--ruhig {
@@ -334,26 +348,27 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
 .abschnitt--salbei { background: #e9e5dd; } /* warmes Hellgrau statt Grünfläche */
 .abschnitt--eng { padding-block: calc(var(--abstand) * 0.6); }
 
-.abschnitt__kopf { max-width: 44rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.abschnitt__kopf { max-width: 48rem; margin-bottom: 1.5rem; }
+.abschnitt__kopf p { max-width: none; }
 .abschnitt__kopf p { color: var(--tinte-weich); }
 
 /* Kapitel der durchgehenden Startseite */
-.kapitel__titel { font-size: clamp(2.3rem, 4.6vw, 3.5rem); margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+.kapitel__titel { font-size: clamp(1.9rem, 3.2vw, 2.5rem); margin-bottom: 0.6em; }
 .kapitel__titel:has(+ .kapitel__lead) { margin-bottom: 0.5em; }
-.kapitel__lead { max-width: 42rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
-.titel { font-size: clamp(1.6rem, 2.7vw, 2.15rem); font-weight: 400; font-variation-settings: "opsz" 36; }
-.kapitel .weg { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.kapitel__lead { max-width: 42rem; margin-bottom: 1.5rem; }
+.titel { font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 400; font-variation-settings: "opsz" 36; }
+.kapitel .weg { margin-top: 2rem; }
 
 /* Zwei Spalten: Überschrift links, Text rechts */
 .spalten {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(1.5rem, 5vw, 5rem);
+  gap: clamp(1rem, 4vw, 3.5rem);
   align-items: start;
 }
 .spalten > :first-child .titel { position: sticky; top: 7rem; }
 .spalten > :first-child .titel:has(+ p) { position: static; } /* sonst überlappt die Überschrift den Text darunter */
-.spalten--folgt { margin-top: clamp(3rem, 7vw, 5.5rem); }
+
 @media (max-width: 800px) {
   .spalten { grid-template-columns: 1fr; }
   .spalten > :first-child .titel { position: static; }
@@ -363,7 +378,7 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
 .linsen {
   position: relative;
   width: 100%;
-  max-width: 37rem;
+  max-width: 29rem;
   aspect-ratio: 1.05;
   margin-inline: auto;
 }
@@ -406,14 +421,14 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
 }
 
 /* ---------- Startseite: Hero ---------- */
-.hero { padding-block: clamp(2.5rem, 6vw, 5.5rem) var(--abstand); }
+.hero { padding-block: clamp(1.5rem, 3vw, 2.5rem) var(--abstand); }
 .hero__inner {
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
 }
-.hero h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); margin-bottom: 0.6em; }
+.hero h1 { font-size: clamp(2.2rem, 4.2vw, 3.3rem); margin-bottom: 0.5em; }
 /* Begrüßung groß, Zeile darunter kleiner – gleiche Schrift */
 .h1__gruss { display: block; margin-bottom: 0.3em; }
 .h1__zeile { display: block; font-size: 0.56em; line-height: 1.3; font-variation-settings: "opsz" 36; }
@@ -421,7 +436,7 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
 
 @media (max-width: 860px) {
   .hero__inner { grid-template-columns: 1fr; }
-  .hero .linsen { max-width: 24rem; order: -1; margin-inline: 0; }
+  .hero .linsen { max-width: 18rem; order: -1; margin-inline: 0; }
 }
 
 /* Drei Orientierungspunkte – als Weg dargestellt */
@@ -442,7 +457,7 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
   right: 10%;
   border-top: 1.5px dashed var(--salbei);
 }
-.weg li { position: relative; padding-top: 2.5rem; }
+.weg li { position: relative; padding-top: 1.9rem; }
 .weg li::before {
   content: "";
   position: absolute;
@@ -458,7 +473,7 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
 .weg p { color: var(--tinte-weich); margin: 0; }
 
 @media (max-width: 700px) {
-  .weg { grid-template-columns: 1fr; gap: 2rem; padding-left: 2.5rem; }
+  .weg { grid-template-columns: 1fr; gap: 1rem; padding-left: 2.5rem; }
   .weg::before { top: 0.7rem; bottom: 1rem; left: 0.7rem; right: auto; border-top: 0; border-left: 1.5px dashed var(--salbei); }
   .weg li { padding-top: 0; }
   .weg li::before { left: -2.5rem; top: 0.25rem; }
@@ -478,14 +493,19 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
 .gedanke p { max-width: none; margin: 0; }
 
 /* Foto vom Praxisraum – Blattform wie die Kostenkarten */
-.praxisbild { margin: clamp(2.5rem, 6vw, 4.5rem) 0 0; }
-.praxisbild img {
-  width: 100%;
-  aspect-ratio: 16 / 8;
-  object-fit: cover;
-  object-position: center 62%;
-  border-radius: 2.75rem 6px;
-}
+.praxisbild { margin: 0; }
+.praxisbild img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 70%; border-radius: 2.25rem 6px; }
+/* Nebeneinander: Einstieg (Text/Foto), zwei Textblöcke, Über mich/Werdegang */
+.einstieg, .paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.paar { align-items: start; }
+.ich-reihe { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.ich .portrait { max-width: 15rem; margin-bottom: 1.25rem; }
+.werdegang { list-style: none; margin: 0 0 1.1rem; padding: 0; }
+.werdegang li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; padding: 0.4rem 0; border-bottom: 1px solid var(--linie); }
+.werdegang li:first-child { border-top: 1px solid var(--linie); }
+.werdegang strong { font-weight: 600; font-size: 0.9rem; line-height: 1.72; color: var(--tinte-weich); }
+.ich-reihe h4 { margin-bottom: 0.2em; }
+@media (max-width: 800px) { .einstieg, .paar, .ich-reihe { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .praxisbild img { aspect-ratio: 4 / 3; } }
 
 /* ---------- Schwerpunkte ---------- */
@@ -528,15 +548,22 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
   box-shadow: 0.32rem 0 0 color-mix(in srgb, var(--sand) 85%, transparent);
 }
 
-/* Behandlungsspektrum (Startseite) */
-.spektrum {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(2rem, 6vw, 5rem);
+/* Behandlungsspektrum: drei gleich breite Spalten mit feinen Linien */
+.spektrum-reihe { display: grid; grid-template-columns: minmax(0, 19fr) minmax(0, 12fr); gap: 1.75rem 2rem; }
+.spektrum { list-style: none; margin: 0; padding: 0; }
+.spektrum--zwei { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+.spektrum li { display: flex; align-items: baseline; gap: 0.9rem; padding: 0.45rem 0; border-bottom: 1px solid var(--linie); }
+.spektrum li::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--salbei);
+  box-shadow: 0.29rem 0 0 color-mix(in srgb, var(--sand) 85%, transparent);
 }
-.spektrum .weitere-themen { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
-.spektrum h3 { margin-top: 0.6rem; }
-@media (max-width: 760px) { .spektrum { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .spektrum-reihe { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .spektrum--zwei { grid-template-columns: 1fr; } }
 
 .unterzeile { font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--tinte-weich); margin-top: 0.6rem; }
 
@@ -562,36 +589,63 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
 }
 
 /* ---------- Ansatz: Methoden ---------- */
-.methoden {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: 2.5rem 2.5rem;
-}
-.methode { --tint: var(--salbei); border-top: 1px solid var(--linie); padding-top: 1.4rem; }
+.methoden { border-top: 1px solid var(--linie); }
+/* Aufklappbare Methoden: Name sichtbar, Beschreibung per Klick */
+.methode { --tint: var(--salbei); border-bottom: 1px solid var(--linie); }
 .methode:nth-child(2) { --tint: var(--ton); }
 .methode:nth-child(3) { --tint: var(--moos); }
 .methode:nth-child(4) { --tint: #b9b07f; }
 .methode:nth-child(5) { --tint: #7f98a6; }
-
+.methode summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: var(--klein-titel);
+  line-height: 1.25;
+}
+.methode summary::-webkit-details-marker,
+.klapp summary::-webkit-details-marker { display: none; }
+.methode summary:hover,
+.klapp summary:hover h4 { color: var(--moos); }
+.methode summary:focus-visible,
+.klapp summary:focus-visible { outline: 2px solid var(--moos); outline-offset: 3px; }
 /* Linsen-Marke: ein Sandkreis, darüber ein zweiter Kreis in der jeweiligen Farbe */
-.methode::before,
+.methode summary::before,
 .kosten__karte::before {
   content: "";
   display: block;
+  flex: none;
   width: 2.5rem;
   height: 1.6rem;
-  margin-bottom: 1rem;
   background:
     radial-gradient(circle 0.78rem at 1.7rem 50%, color-mix(in srgb, var(--tint) 70%, transparent) 97%, transparent 100%),
     radial-gradient(circle 0.78rem at 0.8rem 50%, var(--sand) 97%, transparent 100%);
 }
-.methode h4 { font-size: 1.25rem; margin-bottom: 0.4em; }
-.methode p { font-size: 0.98rem; color: var(--tinte-weich); margin: 0; }
+.kosten__karte::before { margin-bottom: 0.5rem; }
+/* Aufklappbare Schritte beim Ablauf */
+.klapp summary { display: flex; align-items: center; gap: 0.75rem; list-style: none; cursor: pointer; }
+.klapp summary h4 { margin: 0; }
+/* Plus/Minus rechts */
+.methode summary::after,
+.klapp summary::after {
+  content: "";
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-left: auto;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+}
+.methode[open] summary::after,
+.klapp[open] summary::after { background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat; }
+.methode p { color: var(--tinte-weich); margin: 0; padding: 0 2rem 0.8rem 3.5rem; max-width: none; }
 
-.methoden__schluss { margin: 2.75rem 0 0; }
+.methoden__schluss { margin: 1rem 0 0; max-width: none; }
 
 /* ---------- Ablauf (echte Schrittfolge) ---------- */
 .schritte {
@@ -599,61 +653,49 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
   margin: 0;
   padding: 0;
   counter-reset: schritt;
-  max-width: 46rem;
-}
-.schritte li {
-  counter-increment: schritt;
   display: grid;
-  grid-template-columns: 3.25rem 1fr;
-  gap: 1.25rem;
-  padding-bottom: 2.25rem;
-  position: relative;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
 }
+.schritte li { counter-increment: schritt; display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.85rem; }
 .schritte li::before {
   content: counter(schritt);
   display: grid;
   place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
   border: 1.5px solid var(--moos);
   font-family: var(--serif);
-  font-size: 1.35rem;
+  font-size: 1.1rem;
   color: var(--moos);
-  background: var(--kalk);
-  position: relative;
-  z-index: 1;
 }
-.schritte li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: calc(1.625rem - 0.75px);
-  top: 3.25rem;
-  bottom: 0;
-  border-left: 1.5px dashed var(--salbei);
-}
-.schritte h4 { margin: 0.55rem 0 0.35em; }
-.schritte p { color: var(--tinte-weich); margin: 0; }
+.schritte summary { min-height: 2.25rem; }
+.schritte p { color: var(--tinte-weich); margin: 0.25rem 1.6rem 0 0; }
+@media (max-width: 900px) { .schritte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .schritte { grid-template-columns: 1fr; gap: 1rem; } }
 
 /* ---------- Kosten ---------- */
 .kosten {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
 }
 /* Blattform: zwei weiche, zwei knappe Ecken */
 .kosten__karte {
   --tint: var(--salbei);
   background: var(--papier);
-  border-radius: 2.25rem 6px;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 1.75rem 6px;
+  padding: 1.15rem 1.25rem;
 }
 .kosten__karte:nth-child(2) { --tint: #b9b07f; }
 .kosten__karte:nth-child(3) { --tint: var(--moos); }
 .kosten__karte:nth-child(4) { --tint: var(--ton); }
-.kosten__karte p { font-size: 1rem; color: var(--tinte-weich); }
+.kosten__karte p { color: var(--tinte-weich); }
 .kosten__karte p:last-child { margin-bottom: 0; }
-@media (max-width: 720px) { .kosten { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) { .kosten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .kosten { grid-template-columns: 1fr; } }
 
 .hinweis {
   background: var(--papier);
@@ -699,22 +741,23 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
 .kontakt-raster {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(2rem, 6vw, 5rem);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: start;
 }
 @media (max-width: 860px) { .kontakt-raster { grid-template-columns: 1fr; } }
 
-.kontaktdaten { list-style: none; margin: 0 0 2rem; padding: 0; }
-.kontaktdaten li { padding: 1rem 0; border-bottom: 1px solid var(--linie); }
+.kontaktdaten { list-style: none; margin: 0 0 1.25rem; padding: 0; }
+.kontaktdaten li { padding: 0.55rem 0; border-bottom: 1px solid var(--linie); }
 .kontaktdaten li:first-child { border-top: 1px solid var(--linie); }
 .kontaktdaten strong { display: block; font-weight: 600; font-size: 0.9rem; color: var(--tinte-weich); }
 
+.formular h3 { font-size: var(--klein-titel); }
 .formular {
   background: var(--papier);
   border-radius: 2.5rem 6px;
-  padding: clamp(1.25rem, 4vw, 2.5rem);
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
 }
-.feld { margin-bottom: 1.25rem; }
+.feld { margin-bottom: 0.85rem; }
 .feld label, .feld legend { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
 .feld .optional { font-weight: 400; color: var(--tinte-weich); }
 .feld input[type="text"],
@@ -730,10 +773,10 @@ p { margin: 0 0 1.1em; max-width: var(--text-breite); }
   border: 0;
   border-bottom: 1.5px solid color-mix(in srgb, var(--tinte-weich) 45%, transparent);
   border-radius: 10px 10px 0 0;
-  padding: 0.85rem 0.95rem;
+  padding: 0.6rem 0.85rem;
   transition: background-color 0.2s, border-color 0.2s;
 }
-.feld textarea { min-height: 9rem; resize: vertical; }
+.feld textarea { min-height: 6.5rem; resize: vertical; }
 .feld input:focus, .feld select:focus, .feld textarea:focus { background: #fff; border-bottom-color: var(--moos); box-shadow: inset 0 -1.5px 0 var(--moos); outline: none; }
 .feld-hilfe { font-size: 0.88rem; color: var(--tinte-weich); margin: 0.35rem 0 0; }
 .felder-zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
@@ -751,7 +794,7 @@ fieldset.feld { border: 0; padding: 0; margin-inline: 0; }
   background: var(--sand-hell);
   border: 1.5px solid transparent;
   border-radius: 999px;
-  padding: 0.65rem 1rem;
+  padding: 0.45rem 0.9rem;
   cursor: pointer;
   font-size: 0.97rem;
   transition: background-color 0.2s, border-color 0.2s;
@@ -808,13 +851,12 @@ fieldset.feld { border: 0; padding: 0; margin-inline: 0; }
 .meldung--fehler { background: #f6e1d8; border-left: 3px solid var(--ton); }
 
 .krise {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
   background: var(--sand-hell);
   border-radius: 6px 1.75rem;
   padding: 1.25rem 1.5rem;
-  font-size: 0.97rem;
 }
-.krise h3 { font-size: 1.15rem; margin-bottom: 0.4em; }
+.krise h3 { font-size: var(--klein-titel); margin-bottom: 0.4em; }
 .krise p { margin: 0; }
 
 /* ---------- Rechtstexte ---------- */
@@ -826,7 +868,7 @@ fieldset.feld { border: 0; padding: 0; margin-inline: 0; }
 .fuss {
   background: var(--tinte);
   color: #c8d0cb;
-  padding-block: 3.5rem 2rem;
+  padding-block: 2rem 1.25rem;
   font-size: 0.97rem;
 }
 .fuss a { color: #e8ede9; }
@@ -835,7 +877,7 @@ fieldset.feld { border: 0; padding: 0; margin-inline: 0; }
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
   gap: 2rem;
-  padding-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
   border-bottom: 1px solid #3c4c45;
 }
 .fuss__name { font-family: var(--serif); font-size: 1.35rem; color: #fff; margin-bottom: 0.3rem; }

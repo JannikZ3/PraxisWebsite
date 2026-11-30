@@ -35,8 +35,8 @@
       <nav class="nav" id="hauptnavigation" aria-label="Hauptnavigation">
         <ul>
           <li><a href="#start" aria-current="true">Startseite</a></li>
-          <li><a href="#ueber-mich">Über mich</a></li>
           <li><a href="#therapieangebot">Therapieangebot</a></li>
+          <li><a href="#ueber-mich">Über mich</a></li>
           <li><a href="#ablauf-kosten">Ablauf und Kosten</a></li>
           <li class="nav__cta"><a href="#kontakt">Kontakt</a></li>
         </ul>
@@ -55,6 +55,8 @@
           <p class="lead">Gerne können Sie mit mir unverbindlich Kontakt aufnehmen.</p>
           <div class="btn-reihe">
             <a class="btn" href="#kontakt">Termin anfragen</a>
+            <!-- DOCTOLIB: hier den eigenen Doctolib-Link eintragen (kommt 2x in dieser Datei vor) -->
+            <a class="btn btn--doctolib" href="https://www.doctolib.de/" target="_blank" rel="noopener noreferrer">Über Doctolib buchen<span class="nur-vorlesen"> (öffnet doctolib.de in einem neuen Tab)</span></a>
           </div>
         </div>
         <div class="linsen linsen--animiert" aria-hidden="true">
@@ -66,58 +68,20 @@
       </div>
     </section>
 
-    <!-- ===== Über mich ===== -->
-    <div class="kapitel" id="ueber-mich">
-    <section class="abschnitt abschnitt--sand" aria-labelledby="ich-titel">
-      <div class="container">
-        <h2 class="kapitel__titel" id="ich-titel">Über mich</h2>
-        <div class="portrait-reihe">
-          <div class="portrait">
-            <img src="assets/img/portrait.jpg" alt="Porträt der Psychotherapeutin" width="900" height="975" loading="lazy">
-          </div>
-          <div>
-            <h3 class="titel">Menschen verstehen heißt auch, ihre Geschichte verstehen.</h3>
-            <p class="lead">Ich bin <span class="ph">[Vorname Nachname]</span>, psychologische Psychotherapeutin mit Schwerpunkt Verhaltenstherapie.</p>
-            <p>Mich interessiert, was Menschen geprägt hat, welche Erfahrungen sie mitbringen und wie diese ihre Sicht auf sich selbst, andere und die Welt beeinflussen.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="abschnitt abschnitt--salbei" aria-labelledby="werdegang-titel">
-      <div class="container spalten">
-        <div><h3 class="titel" id="werdegang-titel">Qualifikation und Werdegang</h3></div>
-        <div>
-          <ul class="kontaktdaten">
-            <li><strong>seit 2026</strong>Tätigkeit in eigener psychotherapeutischer Privatpraxis</li>
-            <li><strong>2023 – 2026</strong>Psychologische Psychotherapeutin in der Praxis für Verhaltenstherapie Tyszkiewicz</li>
-            <li><strong>seit 2023</strong>Zusatzqualifikation in Gruppenpsychotherapie, Schwerpunkt Verhaltenstherapie</li>
-            <li><strong>2023</strong>Approbation als Psychologische Psychotherapeutin mit Fachkunde in Verhaltenstherapie (VT)</li>
-            <li><strong>2021</strong>Psychologische Psychotherapeutin i. A. an der Hochschulambulanz für Psychotherapie und Psychodiagnostik der Humboldt-Universität zu Berlin (Spezialambulanz für Angststörungen)</li>
-            <li><strong>2020 – 2023</strong>Ambulante Behandlungen an der Berliner Akademie für Psychotherapie (BAP) als Psychologische Psychotherapeutin i. A.</li>
-            <li><strong>2019 – 2020</strong>Psychologische Psychotherapeutin i. A. im Vivantes Humboldt-Klinikum (Zentrum für affektive Störungen und ABS-Station für akute vorübergehende psychotische, bipolare und schizoaffektive Störungen)</li>
-            <li><strong>2018 – 2023</strong>Staatlich anerkannte Ausbildung zur Psychologischen Psychotherapeutin, Schwerpunkt Verhaltenstherapie</li>
-            <li><strong>2016 – 2018</strong>Master of Science in Klinischer Psychologie und Psychotherapie</li>
-            <li><strong>2013 – 2016</strong>Bachelor of Science in Psychologie</li>
-          </ul>
-          <h4>Mitgliedschaften</h4>
-          <p>Mitglied der Landespsychotherapeutenkammer Berlin und der Deutschen Psychotherapeuten Vereinigung (DPtV).</p>
-        </div>
-      </div>
-    </section>
-    </div>
-
     <!-- ===== Therapieangebot ===== -->
     <div class="kapitel" id="therapieangebot">
-    <section class="abschnitt" aria-labelledby="therapie-titel">
+    <section class="abschnitt abschnitt--sand" aria-labelledby="therapie-titel">
       <div class="container">
         <h2 class="kapitel__titel" id="therapie-titel">Therapieangebot</h2>
-        <div class="spalten">
-          <div><h3 class="titel">Psychotherapie, die Ihre persönliche Geschichte in den Mittelpunkt stellt.</h3></div>
+        <div class="einstieg">
           <div>
-            <p class="lead">Unsere Erfahrungen prägen die Brille, durch die wir uns selbst, andere Menschen und die Welt betrachten. Gemeinsam können wir erkunden, wie diese Perspektiven entstanden sind, welche Muster uns heute beeinflussen und wo neue Sichtweisen möglich werden.</p>
+            <h3 class="titel">Psychotherapie, die Ihre persönliche Geschichte in den Mittelpunkt stellt.</h3>
+            <p>Unsere Erfahrungen prägen die Brille, durch die wir uns selbst, andere Menschen und die Welt betrachten. Gemeinsam können wir erkunden, wie diese Perspektiven entstanden sind, welche Muster uns heute beeinflussen und wo neue Sichtweisen möglich werden.</p>
             <p>In schwierigen Lebensphasen, bei psychischen Belastungen oder wenn vertraute Wege nicht mehr weiterführen, kann es hilfreich sein, innezuhalten. Ich biete Ihnen einen geschützten Raum, um sich mit Ihren Gedanken, Gefühlen und persönlichen Erfahrungen auseinanderzusetzen – in Ihrem eigenen Tempo und in einer wertschätzenden Atmosphäre.</p>
           </div>
+          <figure class="praxisbild">
+          <img src="assets/img/praxis-raum.jpg" alt="Behandlungsraum der Praxis mit zwei hellen Sesseln, einem runden Holztisch und einer Bogenlampe" width="1600" height="1200" loading="lazy">
+        </figure>
         </div>
         <ol class="weg">
           <li>
@@ -133,83 +97,119 @@
             <p>Schritt für Schritt mehr Handlungsspielraum gewinnen.</p>
           </li>
         </ol>
-        <figure class="praxisbild">
-          <img src="assets/img/praxis-raum.jpg" alt="Behandlungsraum der Praxis mit zwei hellen Sesseln, einem runden Holztisch und einer Bogenlampe" width="1600" height="1200" loading="lazy">
-        </figure>
       </div>
     </section>
 
-    <section class="abschnitt abschnitt--sand" aria-labelledby="methoden-titel">
-      <div class="container">
-        <div class="abschnitt__kopf">
+    <section class="abschnitt" aria-labelledby="methoden-titel">
+      <div class="container spalten">
+        <div>
           <h3 class="titel" id="methoden-titel">Integrativ und wissenschaftlich fundiert</h3>
           <p>Meine psychotherapeutische Arbeit basiert auf der kognitiven Verhaltenstherapie und verbindet bewährte Methoden mit Elementen moderner therapeutischer Ansätze:</p>
         </div>
-        <ul class="methoden">
-          <li class="methode">
-            <h4>Kognitive Verhaltenstherapie</h4>
-            <p>Den Zusammenhang von Gedanken, Gefühlen und Verhalten verstehen und gezielt verändern.</p>
-          </li>
-          <li class="methode">
-            <h4>Schematherapie</h4>
-            <p>Früh entstandene Erlebens- und Verhaltensmuster verstehen, die dahinterliegenden Bedürfnisse erkunden und einen hilfreichen Umgang mit inneren Anteilen entwickeln.</p>
-          </li>
-          <li class="methode">
-            <h4>Dialektisch-Behaviorale Therapie (DBT)</h4>
-            <p>Mit intensiven Gefühlen und Anspannung umgehen lernen, unterschiedliche Perspektiven miteinander verbinden und neue Wege finden.</p>
-          </li>
-          <li class="methode">
-            <h4>Expositionstherapie</h4>
-            <p>Sich schrittweise gefürchteten Situationen stellen, neue Erfahrungen machen und lernen, mit aufkommenden Gefühlen und Anspannungen umzugehen.</p>
-          </li>
-        </ul>
-        <p class="methoden__schluss">Die Auswahl der Methoden richtet sich nach Ihren Anliegen, Bedürfnissen und der therapeutischen Indikation. Dabei entscheiden wir gemeinsam, was für Sie passend und hilfreich ist.</p>
+        <div>
+          <div class="methoden">
+            <details class="methode">
+              <summary>Kognitive Verhaltenstherapie</summary>
+              <p>Den Zusammenhang von Gedanken, Gefühlen und Verhalten verstehen und gezielt verändern.</p>
+            </details>
+            <details class="methode">
+              <summary>Schematherapie</summary>
+              <p>Früh entstandene Erlebens- und Verhaltensmuster verstehen, die dahinterliegenden Bedürfnisse erkunden und einen hilfreichen Umgang mit inneren Anteilen entwickeln.</p>
+            </details>
+            <details class="methode">
+              <summary>Dialektisch-Behaviorale Therapie (DBT)</summary>
+              <p>Mit intensiven Gefühlen und Anspannung umgehen lernen, unterschiedliche Perspektiven miteinander verbinden und neue Wege finden.</p>
+            </details>
+            <details class="methode">
+              <summary>Akzeptanz- und Commitmenttherapie (ACT)</summary>
+              <p>Gedanken und Gefühle achtsam wahrnehmen und annehmen, persönliche Werte erkunden und das eigene Leben entsprechend gestalten.</p>
+            </details>
+            <details class="methode">
+              <summary>Expositionstherapie</summary>
+              <p>Sich schrittweise gefürchteten Situationen stellen, neue Erfahrungen machen und lernen, mit aufkommenden Gefühlen und Anspannungen umzugehen.</p>
+            </details>
+          </div>
+          <p class="methoden__schluss">Die Auswahl der Methoden richtet sich nach Ihren Anliegen, Bedürfnissen und der therapeutischen Indikation. Dabei entscheiden wir gemeinsam, was für Sie passend und hilfreich ist.</p>
+        </div>
       </div>
     </section>
 
-    <section class="abschnitt" aria-label="Haltung und Beziehung">
-      <div class="container">
-        <div class="spalten">
-          <div><h3 class="titel">Transkulturelle Perspektive</h3></div>
-          <div>
-            <p>Unterschiedliche kulturelle Prägungen, Identitäten, Wertevorstellungen und Lebenswelten finden in meiner therapeutischen Arbeit ebenso Berücksichtigung wie persönliche Erfahrungen, Bedürfnisse und Ressourcen.</p>
+    <section class="abschnitt abschnitt--sand" aria-label="Haltung und Beziehung">
+      <div class="container paar">
+        <div>
+          <h3 class="titel">Transkulturelle Perspektive</h3>
+          <p>Unterschiedliche kulturelle Prägungen, Identitäten, Wertevorstellungen und Lebenswelten finden in meiner therapeutischen Arbeit ebenso Berücksichtigung wie persönliche Erfahrungen, Bedürfnisse und Ressourcen.</p>
             <p>Die Behandlung orientiert sich stets an Ihrer individuellen Lebensgeschichte und Ihrem persönlichen Lebenskontext.</p>
-          </div>
         </div>
-        <div class="spalten spalten--folgt">
-          <div><h3 class="titel">Eine vertrauensvolle therapeutische Beziehung</h3></div>
-          <div>
-            <p>Eine offene und vertrauensvolle Zusammenarbeit ist für mich die Grundlage der Psychotherapie. Mir ist wichtig, einen Raum zu schaffen, in dem auch schwierige Gedanken, belastende Gefühle und unterschiedliche, manchmal widersprüchliche innere Erfahrungen Platz haben. Dabei begegne ich Ihnen mit einer wertschätzenden, offenen und nicht verurteilenden Haltung.</p>
+        <div>
+          <h3 class="titel">Eine vertrauensvolle therapeutische Beziehung</h3>
+          <p>Eine offene und vertrauensvolle Zusammenarbeit ist für mich die Grundlage der Psychotherapie. Mir ist wichtig, einen Raum zu schaffen, in dem auch schwierige Gedanken, belastende Gefühle und unterschiedliche, manchmal widersprüchliche innere Erfahrungen Platz haben. Dabei begegne ich Ihnen mit einer wertschätzenden, offenen und nicht verurteilenden Haltung.</p>
             <p>Veränderung braucht Zeit. Wir orientieren uns an Ihrem Tempo und erarbeiten gemeinsam konkrete Schritte, die Sie in Ihrem Alltag unterstützen.</p>
-          </div>
         </div>
       </div>
     </section>
 
-    <section class="abschnitt abschnitt--salbei" id="behandlungsspektrum" aria-labelledby="themen-titel">
-      <div class="container spektrum">
-        <div>
-          <h2 id="themen-titel">Behandlungsspektrum</h2>
-          <ul class="weitere-themen">
-            <li>Affektive Störungen und Depressionen</li>
-            <li>Angststörungen und Phobien</li>
-            <li>Zwangsstörungen</li>
-            <li>Anpassungsstörungen und Burnout</li>
-            <li>Traumafolgestörungen</li>
-            <li>Persönlichkeitsstörungen</li>
-            <li>Psychosomatische Störungen</li>
-            <li>Schlafstörungen</li>
-          </ul>
+    <section class="abschnitt" id="behandlungsspektrum" aria-labelledby="themen-titel">
+      <div class="container">
+        <div class="spektrum-reihe">
+          <div>
+            <h3 class="titel" id="themen-titel">Behandlungsspektrum</h3>
+        <ul class="spektrum spektrum--zwei">
+          <li>Affektive Störungen und Depressionen</li>
+          <li>Angststörungen und Phobien</li>
+          <li>Psychosomatische Störungen</li>
+          <li>Anpassungsstörungen und Burnout</li>
+          <li>Traumafolgestörungen</li>
+          <li>Persönlichkeitsstörungen</li>
+          <li>Zwangsstörungen</li>
+          <li>Schlafstörungen</li>
+        </ul>
+          </div>
+          <div>
+            <h3 class="titel">Weitere Themen</h3>
+        <ul class="spektrum">
+          <li>Selbstwert</li>
+          <li>Perfektionismus</li>
+          <li>Identität, Zugehörigkeit und Migration</li>
+          <li>Lebenskrisen und einschneidende Veränderungen</li>
+        </ul>
+          </div>
         </div>
-        <div>
-          <h3>Weitere Themen</h3>
-          <ul class="weitere-themen">
-            <li>Selbstwert und Selbstkritik</li>
-            <li>Perfektionismus</li>
-            <li>Umgang mit intensiven Gefühlen</li>
-            <li>Identität, Zugehörigkeit und Migration</li>
-            <li>Lebenskrisen und Anpassung nach einschneidenden Veränderungen</li>
+      </div>
+    </section>
+    </div>
+
+    <!-- ===== Über mich ===== -->
+    <div class="kapitel" id="ueber-mich">
+    <section class="abschnitt abschnitt--salbei" aria-labelledby="ich-titel">
+      <div class="container">
+        <h2 class="kapitel__titel" id="ich-titel">Über mich</h2>
+        <div class="ich-reihe">
+          <div class="ich">
+            <div class="portrait">
+              <img src="assets/img/portrait.jpg" alt="Porträt der Psychotherapeutin" width="900" height="975" loading="lazy">
+            </div>
+            <h3 class="titel">Menschen verstehen heißt auch, ihre Geschichte verstehen.</h3>
+            <p>Ich bin <span class="ph">[Vorname Nachname]</span>, psychologische Psychotherapeutin mit Schwerpunkt Verhaltenstherapie.</p>
+            <p>Mich interessiert, was Menschen geprägt hat, welche Erfahrungen sie mitbringen und wie diese ihre Sicht auf sich selbst, andere und die Welt beeinflussen.</p>
+          </div>
+          <div>
+            <h3 class="titel" id="werdegang-titel">Beruflicher Werdegang</h3>
+            <ul class="werdegang">
+            <li><strong>seit 2026</strong><span>Tätigkeit in eigener psychotherapeutischer Privatpraxis</span></li>
+            <li><strong>2023 – 2026</strong><span>Anstellung in einer Praxis der ambulanten vertragspsychotherapeutischen Versorgung</span></li>
+            <li><strong>seit 2023</strong><span>Zusatzqualifikation in Gruppenpsychotherapie, Schwerpunkt Verhaltenstherapie</span></li>
+            <li><strong>2023</strong><span>Approbation als Psychologische Psychotherapeutin mit Fachkunde in Verhaltenstherapie (VT)</span></li>
+            <li><strong>2021</strong><span>Psychologische Psychotherapeutin i. A. an der Hochschulambulanz für Psychotherapie und Psychodiagnostik der Humboldt-Universität zu Berlin (Spezialambulanz für Angststörungen)</span></li>
+            <li><strong>2020 – 2023</strong><span>Ambulante Behandlungen an der Berliner Akademie für Psychotherapie (BAP) als Psychologische Psychotherapeutin i. A.</span></li>
+            <li><strong>2019 – 2020</strong><span>Psychologische Psychotherapeutin i. A. im Vivantes Humboldt-Klinikum</span></li>
+            <li><strong>2018 – 2023</strong><span>Staatlich anerkannte Ausbildung zur Psychologischen Psychotherapeutin, Schwerpunkt Verhaltenstherapie</span></li>
+            <li><strong>2016 – 2018</strong><span>Master of Science in Klinischer Psychologie und Psychotherapie</span></li>
+            <li><strong>2013 – 2016</strong><span>Bachelor of Science in Psychologie</span></li>
           </ul>
+            <h4>Mitgliedschaften</h4>
+          <p>Mitglied der Landespsychotherapeutenkammer Berlin und der Deutschen Psychotherapeuten Vereinigung (DPtV).</p>
+          </div>
         </div>
       </div>
     </section>
@@ -221,50 +221,48 @@
       <div class="container">
         <h2 class="kapitel__titel" id="ablauf-titel">Ablauf und Kosten</h2>
         <p class="lead kapitel__lead">Damit Sie vorab wissen, was Sie erwartet und ob mein Angebot zu Ihrer Versicherungssituation passt.</p>
-        <div class="spalten">
-          <div>
-            <h3 class="titel">Der Weg in die Psychotherapie</h3>
+        <div class="abschnitt__kopf">
+          <h3 class="titel">Der Weg in die Psychotherapie</h3>
             <p>Der Beginn einer Psychotherapie ist ein persönlicher Schritt. Hier finden Sie einen Überblick darüber, wie der Weg in die Behandlung abläuft.</p>
-          </div>
+        </div>
         <ol class="schritte">
           <li>
-            <div>
-              <h4>Kontaktaufnahme</h4>
+            <details class="klapp">
+              <summary><h4>Kontaktaufnahme</h4></summary>
               <p>Sie nehmen unverbindlich Kontakt mit mir auf. Wir klären erste Fragen und vereinbaren einen Termin.</p>
-            </div>
+            </details>
           </li>
           <li>
-            <div>
-              <h4>Kostenklärung</h4>
+            <details class="klapp">
+              <summary><h4>Kostenklärung</h4></summary>
               <p>Sie klären die Kostenübernahme mit Ihrer Versicherung oder Beihilfe. Alternativ können Sie die Kosten selbst tragen.</p>
-            </div>
+            </details>
           </li>
           <li>
-            <div>
-              <h4>Erstgespräch</h4>
+            <details class="klapp">
+              <summary><h4>Erstgespräch</h4></summary>
               <p>Wir lernen uns kennen, besprechen Ihr Anliegen und schauen gemeinsam, ob eine Psychotherapie für Ihr Anliegen passend ist.</p>
-            </div>
+            </details>
           </li>
           <li>
-            <div>
-              <h4>Probatorische Sitzungen und Diagnostik</h4>
+            <details class="klapp">
+              <summary><h4>Probatorische Sitzungen und Diagnostik</h4></summary>
               <p>Wir nehmen uns Zeit, Ihre Beschwerden und Lebenssituation genauer zu verstehen, Therapieziele zu entwickeln und zu prüfen, ob eine Zusammenarbeit für beide Seiten passt.</p>
-            </div>
+            </details>
           </li>
           <li>
-            <div>
-              <h4>Beginn der Psychotherapie</h4>
+            <details class="klapp">
+              <summary><h4>Beginn der Psychotherapie</h4></summary>
               <p>Gemeinsam entwickeln wir einen individuellen Behandlungsplan und beginnen die therapeutische Arbeit.</p>
-            </div>
+            </details>
           </li>
           <li>
-            <div>
-              <h4>Therapieverlauf und Abschluss</h4>
+            <details class="klapp">
+              <summary><h4>Therapieverlauf und Abschluss</h4></summary>
               <p>Wir reflektieren regelmäßig die Fortschritte und passen die Behandlung bei Bedarf an. Ziel ist es, hilfreiche Strategien zu festigen und Ihre Selbstständigkeit zu stärken.</p>
-            </div>
+            </details>
           </li>
         </ol>
-        </div>
       </div>
     </section>
 
@@ -300,7 +298,13 @@
     <section class="abschnitt kapitel" id="kontakt" aria-labelledby="kontakt-titel">
       <div class="container">
         <h2 class="kapitel__titel" id="kontakt-titel">Kontakt</h2>
-        <p class="lead kapitel__lead">Schreiben Sie mir eine kurze Nachricht. Ein paar Sätze zu Ihrem Anliegen genügen, alles Weitere besprechen wir persönlich.</p>
+        <div class="kontakt-kopf">
+          <p class="lead kapitel__lead">Schreiben Sie mir eine kurze Nachricht. Ein paar Sätze zu Ihrem Anliegen genügen, alles Weitere besprechen wir persönlich.</p>
+          <div class="doctolib-reihe">
+          <!-- DOCTOLIB: hier den eigenen Doctolib-Link eintragen (kommt 2x in dieser Datei vor) -->
+          <a class="btn btn--doctolib btn--gross" href="https://www.doctolib.de/" target="_blank" rel="noopener noreferrer">Termin über Doctolib buchen<span class="nur-vorlesen"> (öffnet doctolib.de in einem neuen Tab)</span></a>
+        </div>
+        </div>
       </div>
       <div class="container kontakt-raster">
         <div>
