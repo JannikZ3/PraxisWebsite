@@ -29,10 +29,10 @@
 /* ---------- Gestaltungs-Variablen ---------- */
 :root {
   /* Farben */
-  --kalk: #f5f3ef;        /* Seitenhintergrund, warmes Weiß */
-  --papier: #fbfaf6;      /* helle Flächen */
+  --kalk: #FAF9F6;        /* Seitenhintergrund, warmes Weiß */
+  --papier: #FAF9F6;      /* helle Flächen */
   --sand: #e6dac6;        /* warme Fläche */
-  --sand-hell: #efe7da;
+  --sand-hell: #EDE5D9;
   --salbei: #a9b2aa;      /* sehr gedecktes Salbeigrau */
   --salbei-hell: #dfe2db;
   --moos: #4c5b54;        /* Buttons, Links – gedämpftes Graugrün */
@@ -41,6 +41,10 @@
   --tinte-weich: #575c58; /* Nebentext */
   --ton: #b67a5c;         /* zurückhaltendes Terrakotta, nur sparsam */
   --linie: #d9d6cc;
+  --flaeche-drei: #DEDCD8; /* dritte Flächenfarbe: helles, warmes Grau */
+  --logo-gruen: #93a898;   /* Grün des Logos – überall, wo das Zwei-Kreise-Zeichen auftaucht */
+  --logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 34'%3E%3Ccircle cx='17' cy='17' r='15.5' fill='%23e6dac6'/%3E%3Ccircle cx='35' cy='17' r='15.5' fill='%2393a898' opacity='.8' style='mix-blend-mode:multiply'/%3E%3C/svg%3E");
+  --logo-punkt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 34'%3E%3Ccircle cx='35' cy='17' r='15.5' fill='%2393a898' opacity='.8' style='mix-blend-mode:multiply'/%3E%3C/svg%3E");
   --doctolib: #0b6cb8;     /* Doctolib-Buttons */
   --doctolib-hover: #09589a;
   --knopf: #e0d6c6;        /* Kontakt-Buttons: sanfter Sandton */
@@ -156,14 +160,14 @@ p { margin: 0 0 0.8em; max-width: var(--text-breite); }
   width: 0.6em;
   height: 0.6em;
   border-radius: 50%;
-  background: var(--linse-a, var(--sand));
-  box-shadow: 0.38em 0 0 0 var(--linse-b, color-mix(in srgb, var(--sand) 45%, transparent));
-  margin-right: 0.8em;
+  background: var(--logo-gruen);
+  box-shadow: -0.38em 0 0 0 var(--linse-b, var(--papier));
+  margin: 0 0.45em 0 0.38em;
   transition: box-shadow 0.35s cubic-bezier(.3, .7, .3, 1);
 }
 .btn:hover::before,
 .btn:focus-visible::before,
-.nav__cta a:hover::before { box-shadow: 0 0 0 0 var(--linse-b, color-mix(in srgb, var(--sand) 45%, transparent)); }
+.nav__cta a:hover::before { box-shadow: 0 0 0 0 var(--linse-b, var(--papier)); }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -176,8 +180,6 @@ p { margin: 0 0 0.8em; max-width: var(--text-breite); }
   padding: 0.8rem 1.35rem 0.8rem 1.1rem;
   border-radius: 999px;
   border: 0;
-  --linse-a: var(--salbei);
-  --linse-b: color-mix(in srgb, var(--ton) 45%, transparent);
   background: var(--knopf);
   color: var(--tinte);
   text-decoration: none;
@@ -187,7 +189,7 @@ p { margin: 0 0 0.8em; max-width: var(--text-breite); }
 .btn:hover { background-color: var(--knopf-hover); color: var(--tinte); text-decoration: none; }
 
 /* Doctolib: gleiche Form wie .btn, aber blau */
-.btn--doctolib { --linse-a: #fff; --linse-b: rgba(255, 255, 255, .45); background: var(--doctolib); color: #fff; }
+.btn--doctolib { --linse-b: var(--sand); background: var(--doctolib); color: #fff; }
 .btn--doctolib:hover { background-color: var(--doctolib-hover); color: #fff; }
 .btn--gross { font-size: 1.15rem; padding: 1.1rem 1.9rem 1.1rem 1.6rem; }
 .kontakt-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: 1.75rem; }
@@ -199,8 +201,6 @@ p { margin: 0 0 0.8em; max-width: var(--text-breite); }
 
 /* Zweiter Button: wie ein Textmarker-Strich statt einer Umrandung */
 .btn--ruhig {
-  --linse-a: var(--salbei);
-  --linse-b: color-mix(in srgb, var(--sand) 80%, transparent);
   padding-inline: 0.15rem;
   border-radius: 0;
   color: var(--moos-dunkel);
@@ -262,20 +262,18 @@ p { margin: 0 0 0.8em; max-width: var(--text-breite); }
   width: 0.42rem;
   height: 0.42rem;
   border-radius: 50%;
-  background: var(--salbei);
-  box-shadow: 0.26rem 0 0 color-mix(in srgb, var(--ton) 55%, transparent);
-  transform: translateX(-70%) scale(0);
+  background: var(--logo-gruen);
+  box-shadow: -0.26rem 0 0 var(--sand);
+  transform: translateX(-20%) scale(0);
   transition: transform 0.25s;
 }
 .nav a:hover { color: var(--moos); }
-.nav li:not(.nav__cta) a:hover::after { transform: translateX(-70%) scale(0.7); }
+.nav li:not(.nav__cta) a:hover::after { transform: translateX(-20%) scale(0.7); }
 .nav li:not(.nav__cta) a[aria-current]::after,
-.nav li:not(.nav__cta) a[aria-current]:hover::after { transform: translateX(-70%) scale(1); }
+.nav li:not(.nav__cta) a[aria-current]:hover::after { transform: translateX(-20%) scale(1); }
 .nav .nav__cta a {
   display: flex;
   align-items: center;
-  --linse-a: var(--salbei);
-  --linse-b: color-mix(in srgb, var(--ton) 45%, transparent);
   background: var(--knopf);
   color: var(--tinte);
   margin-left: 0.75rem;
@@ -330,7 +328,7 @@ p { margin: 0 0 0.8em; max-width: var(--text-breite); }
   .nav ul { flex-direction: column; align-items: stretch; gap: 0.25rem; }
   .nav a { font-family: var(--serif); font-size: 1.5rem; padding: 0.6rem 0.25rem; border-bottom: 1px solid var(--linie); }
   .nav a[aria-current] { color: var(--moos); }
-  .nav li:not(.nav__cta) a::after { left: auto; right: 0.6rem; bottom: auto; top: 50%; width: 0.6rem; height: 0.6rem; box-shadow: 0.36rem 0 0 color-mix(in srgb, var(--ton) 55%, transparent); transform: translateY(-50%) scale(0); }
+  .nav li:not(.nav__cta) a::after { left: auto; right: 0.6rem; bottom: auto; top: 50%; width: 0.6rem; height: 0.6rem; box-shadow: -0.36rem 0 0 var(--sand); transform: translateY(-50%) scale(0); }
   .nav li:not(.nav__cta) a:hover::after { transform: translateY(-50%) scale(0.7); }
   .nav li:not(.nav__cta) a[aria-current]::after,
   .nav li:not(.nav__cta) a[aria-current]:hover::after { transform: translateY(-50%) scale(1); }
@@ -345,7 +343,10 @@ p { margin: 0 0 0.8em; max-width: var(--text-breite); }
 /* ---------- Abschnitte ---------- */
 .abschnitt { padding-block: var(--abstand); }
 .abschnitt--sand { background: var(--sand-hell); }
-.abschnitt--salbei { background: #e9e5dd; } /* warmes Hellgrau statt Grünfläche */
+/* Dritte Fläche: Text dunkler, zugeklappte Punkte sandfarben, damit die grünen Kreise sichtbar bleiben */
+.abschnitt--drei { background: var(--flaeche-drei); }
+.abschnitt--drei .abschnitt__kopf p { color: var(--tinte); }
+.abschnitt--drei .ist-zu .klapp { background: var(--sand-hell); border-color: var(--sand-hell); }
 .abschnitt--eng { padding-block: calc(var(--abstand) * 0.6); }
 
 .abschnitt__kopf { max-width: 48rem; margin-bottom: 1.5rem; }
@@ -395,7 +396,7 @@ p { margin: 0 0 0.8em; max-width: var(--text-breite); }
 .linse--farbe {
   right: 0;
   top: 0;
-  background: var(--salbei);
+  background: var(--logo-gruen);
   mix-blend-mode: multiply;
   opacity: 0.4;
 }
@@ -466,8 +467,7 @@ p { margin: 0 0 0.8em; max-width: var(--text-breite); }
   width: 1.4rem;
   height: 1.4rem;
   border-radius: 50%;
-  background: var(--salbei-hell);
-  border: 1.5px solid var(--moos);
+  background: var(--logo-gruen);
 }
 .weg h4 { margin-bottom: 0.35em; }
 .weg p { color: var(--tinte-weich); margin: 0; }
@@ -552,15 +552,16 @@ p { margin: 0 0 0.8em; max-width: var(--text-breite); }
 .spektrum-reihe { display: grid; grid-template-columns: minmax(0, 19fr) minmax(0, 12fr); gap: 1.75rem 2rem; }
 .spektrum { list-style: none; margin: 0; padding: 0; }
 .spektrum--zwei { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
-.spektrum li { display: flex; align-items: baseline; gap: 0.9rem; padding: 0.45rem 0; border-bottom: 1px solid var(--linie); }
+.spektrum li { display: flex; align-items: baseline; gap: 0.55rem; padding: 0.45rem 0; border-bottom: 1px solid var(--linie); }
 .spektrum li::before {
   content: "";
   flex: none;
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: var(--salbei);
-  box-shadow: 0.29rem 0 0 color-mix(in srgb, var(--sand) 85%, transparent);
+  background: var(--logo-gruen);
+  box-shadow: -0.29rem 0 0 var(--sand);
+  margin-left: 0.29rem;
 }
 @media (max-width: 900px) { .spektrum-reihe { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .spektrum--zwei { grid-template-columns: 1fr; } }
@@ -589,61 +590,34 @@ p { margin: 0 0 0.8em; max-width: var(--text-breite); }
 }
 
 /* ---------- Ansatz: Methoden ---------- */
-.methoden { border-top: 1px solid var(--linie); }
-/* Aufklappbare Methoden: Name sichtbar, Beschreibung per Klick */
-.methode { --tint: var(--salbei); border-bottom: 1px solid var(--linie); }
-.methode:nth-child(2) { --tint: var(--ton); }
-.methode:nth-child(3) { --tint: var(--moos); }
-.methode:nth-child(4) { --tint: #b9b07f; }
-.methode:nth-child(5) { --tint: #7f98a6; }
-.methode summary {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.55rem 0;
-  list-style: none;
-  cursor: pointer;
-  font-family: var(--serif);
-  font-size: var(--klein-titel);
-  line-height: 1.25;
+.methoden { display: grid; gap: 0.5rem; }
+/* Punkte mit "Mehr erfahren": offen = weiße Karte wie bei den Kosten, zu = nur Umriss */
+.klapp {
+  background: var(--papier);
+  border: 1px solid var(--papier);
+  border-radius: 1.5rem 6px;
+  padding: 0.65rem 1.1rem 1.1rem;
+  transition: background-color 0.2s, border-color 0.2s;
 }
-.methode summary::-webkit-details-marker,
-.klapp summary::-webkit-details-marker { display: none; }
-.methode summary:hover,
-.klapp summary:hover h4 { color: var(--moos); }
-.methode summary:focus-visible,
-.klapp summary:focus-visible { outline: 2px solid var(--moos); outline-offset: 3px; }
-/* Linsen-Marke: ein Sandkreis, darüber ein zweiter Kreis in der jeweiligen Farbe */
-.methode summary::before,
+.ist-zu .klapp { background: transparent; border-color: color-mix(in srgb, var(--tinte-weich) 22%, transparent); padding-bottom: 0.65rem; }
+.klapp__kopf { display: flex; align-items: center; gap: 0.85rem; margin: 0; }
+.klapp p { color: var(--tinte-weich); margin: 0.6rem 0 0; max-width: none; }
+.ist-zu .klapp p { display: none; }
+/* Logo-Zeichen: zugeklappt nur der grüne Kreis, offen beide Kreise */
+.methoden .klapp__kopf::before,
 .kosten__karte::before {
   content: "";
   display: block;
   flex: none;
-  width: 2.5rem;
+  width: 2.45rem;
   height: 1.6rem;
-  background:
-    radial-gradient(circle 0.78rem at 1.7rem 50%, color-mix(in srgb, var(--tint) 70%, transparent) 97%, transparent 100%),
-    radial-gradient(circle 0.78rem at 0.8rem 50%, var(--sand) 97%, transparent 100%);
+  background: var(--logo) center / contain no-repeat;
 }
+.methoden.ist-zu .klapp__kopf::before { background-image: var(--logo-punkt); width: 1.6rem; background-size: 2.45rem 1.6rem; background-position: right center; }
 .kosten__karte::before { margin-bottom: 0.5rem; }
-/* Aufklappbare Schritte beim Ablauf */
-.klapp summary { display: flex; align-items: center; gap: 0.75rem; list-style: none; cursor: pointer; }
-.klapp summary h4 { margin: 0; }
-/* Plus/Minus rechts */
-.methode summary::after,
-.klapp summary::after {
-  content: "";
-  flex: none;
-  width: 0.9rem;
-  height: 0.9rem;
-  margin-left: auto;
-  background:
-    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
-    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
-}
-.methode[open] summary::after,
-.klapp[open] summary::after { background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat; }
-.methode p { color: var(--tinte-weich); margin: 0; padding: 0 2rem 0.8rem 3.5rem; max-width: none; }
+.btn--mehr { background: var(--papier); margin-top: 1rem; padding: 0.6rem 1.2rem 0.6rem 1rem; --linse-b: var(--sand); }
+.btn--mehr:hover { background: #fff; }
+.btn--mehr[hidden] { display: none; }
 
 .methoden__schluss { margin: 1rem 0 0; max-width: none; }
 
@@ -655,26 +629,31 @@ p { margin: 0 0 0.8em; max-width: var(--text-breite); }
   counter-reset: schritt;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem clamp(1.5rem, 3vw, 2.5rem);
-  align-items: start;
+  gap: 0.6rem 0.85rem;
 }
-.schritte li { counter-increment: schritt; display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.85rem; }
-.schritte li::before {
+.schritte li { counter-increment: schritt; }
+.schritte .klapp__kopf { min-height: 2.25rem; }
+/* Nummer im grünen Kreis; offen kommt der Sandkreis dazu */
+.schritte .klapp__kopf::before {
   content: counter(schritt);
+  flex: none;
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2rem;
+  height: 2rem;
+  margin-left: 0.95rem;
   border-radius: 50%;
-  border: 1.5px solid var(--moos);
+  background: var(--logo-gruen);
+  box-shadow: -0.95rem 0 0 var(--sand);
   font-family: var(--serif);
   font-size: 1.1rem;
-  color: var(--moos);
+  line-height: 1;
+  color: var(--tinte);
+  transition: margin 0.25s, box-shadow 0.25s;
 }
-.schritte summary { min-height: 2.25rem; }
-.schritte p { color: var(--tinte-weich); margin: 0.25rem 1.6rem 0 0; }
+.schritte.ist-zu .klapp__kopf::before { margin-left: 0; box-shadow: none; }
 @media (max-width: 900px) { .schritte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .schritte { grid-template-columns: 1fr; gap: 1rem; } }
+@media (max-width: 600px) { .schritte { grid-template-columns: 1fr; } }
 
 /* ---------- Kosten ---------- */
 .kosten {
@@ -684,14 +663,10 @@ p { margin: 0 0 0.8em; max-width: var(--text-breite); }
 }
 /* Blattform: zwei weiche, zwei knappe Ecken */
 .kosten__karte {
-  --tint: var(--salbei);
   background: var(--papier);
   border-radius: 1.75rem 6px;
   padding: 1.15rem 1.25rem;
 }
-.kosten__karte:nth-child(2) { --tint: #b9b07f; }
-.kosten__karte:nth-child(3) { --tint: var(--moos); }
-.kosten__karte:nth-child(4) { --tint: var(--ton); }
 .kosten__karte p { color: var(--tinte-weich); }
 .kosten__karte p:last-child { margin-bottom: 0; }
 @media (max-width: 1000px) { .kosten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -717,11 +692,9 @@ p { margin: 0 0 0.8em; max-width: var(--text-breite); }
   gap: 2rem;
   align-items: end;
 }
-.kontaktband .btn { --linse-a: var(--salbei); --linse-b: color-mix(in srgb, var(--ton) 55%, transparent); background-color: var(--kalk); color: var(--moos-dunkel); }
+.kontaktband .btn { background-color: var(--kalk); color: var(--moos-dunkel); }
 .kontaktband .btn:hover { background-color: #fff; }
 .kontaktband .btn--ruhig {
-  --linse-a: var(--sand);
-  --linse-b: color-mix(in srgb, var(--sand) 45%, transparent);
   color: #fff;
   background: linear-gradient(rgba(255, 255, 255, .18), rgba(255, 255, 255, .18)) no-repeat left 78% / 100% 0.45em;
 }
@@ -751,9 +724,11 @@ p { margin: 0 0 0.8em; max-width: var(--text-breite); }
 .kontaktdaten li:first-child { border-top: 1px solid var(--linie); }
 .kontaktdaten strong { display: block; font-weight: 600; font-size: 0.9rem; color: var(--tinte-weich); }
 
+.formular .btn { background: var(--knopf-hover); }
+.formular .btn:hover { background: #c6b79f; }
 .formular h3 { font-size: var(--klein-titel); }
 .formular {
-  background: var(--papier);
+  background: var(--sand-hell);
   border-radius: 2.5rem 6px;
   padding: clamp(1.1rem, 2.5vw, 1.75rem);
 }
@@ -769,7 +744,7 @@ p { margin: 0 0 0.8em; max-width: var(--text-breite); }
   font: inherit;
   font-size: 1rem;
   color: var(--tinte);
-  background: var(--sand-hell);
+  background: var(--papier);
   border: 0;
   border-bottom: 1.5px solid color-mix(in srgb, var(--tinte-weich) 45%, transparent);
   border-radius: 10px 10px 0 0;
@@ -791,7 +766,7 @@ fieldset.feld { border: 0; padding: 0; margin-inline: 0; }
   align-items: center;
   font-weight: 400;
   margin: 0;
-  background: var(--sand-hell);
+  background: var(--papier);
   border: 1.5px solid transparent;
   border-radius: 999px;
   padding: 0.45rem 0.9rem;
@@ -817,9 +792,9 @@ fieldset.feld { border: 0; padding: 0; margin-inline: 0; }
   transition: box-shadow 0.3s, background-color 0.2s, border-color 0.2s;
 }
 .auswahl input:checked {
-  border-color: var(--moos);
-  background: var(--moos);
-  box-shadow: 0.45rem 0 0 -0.1rem color-mix(in srgb, var(--ton) 60%, transparent);
+  border-color: var(--logo-gruen);
+  background: var(--logo-gruen);
+  box-shadow: 0.45rem 0 0 -0.1rem var(--sand);
 }
 .auswahl input:focus-visible { outline: 2px solid var(--moos); outline-offset: 3px; }
 
@@ -858,6 +833,7 @@ fieldset.feld { border: 0; padding: 0; margin-inline: 0; }
 }
 .krise h3 { font-size: var(--klein-titel); margin-bottom: 0.4em; }
 .krise p { margin: 0; }
+.krise a { color: var(--tinte); }
 
 /* ---------- Rechtstexte ---------- */
 .rechtstext { max-width: 46rem; }

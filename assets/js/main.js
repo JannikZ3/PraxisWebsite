@@ -57,6 +57,25 @@
     window.addEventListener("resize", markieren);
   }
 
+  // "Mehr erfahren": alle Beschreibungen einer Liste gemeinsam auf- und zuklappen
+  // (ohne JavaScript bleiben die Texte einfach sichtbar)
+  document.querySelectorAll(".btn--mehr").forEach(function (mehr) {
+    var liste = document.getElementById(mehr.getAttribute("aria-controls"));
+    if (!liste) return;
+    var stellen = function (offen) {
+      liste.classList.toggle("ist-zu", !offen);
+      mehr.setAttribute("aria-expanded", String(offen));
+      mehr.textContent = offen ? "Weniger anzeigen" : "Mehr erfahren";
+    };
+    mehr.hidden = false;
+    stellen(false);
+    mehr.addEventListener("click", function () {
+      var offen = mehr.getAttribute("aria-expanded") !== "true";
+      stellen(offen);
+      if (!offen) mehr.scrollIntoView({ block: "nearest" });
+    });
+  });
+
   // Rückmeldung nach dem Absenden des Kontaktformulars (index.html?status=...)
   var status = new URLSearchParams(window.location.search).get("status");
   if (status) {

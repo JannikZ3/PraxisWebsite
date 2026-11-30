@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Psychotherapie [Vorname Nachname] | Privatpraxis für Verhaltenstherapie</title>
   <meta name="description" content="Privatpraxis für psychologische Psychotherapie (Verhaltenstherapie): Einzeltherapie für Erwachsene in Berlin-Schmargendorf.">
-  <meta name="theme-color" content="#f4f3ee">
+  <meta name="theme-color" content="#FAF9F6">
   <!-- TESTPHASE: verhindert, dass Google die Testversion findet. Vor dem Livegang auf IONOS diese Zeile löschen. -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="preload" href="assets/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -100,41 +100,42 @@
       </div>
     </section>
 
-    <section class="abschnitt" aria-labelledby="methoden-titel">
+    <section class="abschnitt abschnitt--drei" aria-labelledby="methoden-titel">
       <div class="container spalten">
         <div>
           <h3 class="titel" id="methoden-titel">Integrativ und wissenschaftlich fundiert</h3>
           <p>Meine psychotherapeutische Arbeit basiert auf der kognitiven Verhaltenstherapie und verbindet bewährte Methoden mit Elementen moderner therapeutischer Ansätze:</p>
         </div>
         <div>
-          <div class="methoden">
-            <details class="methode">
-              <summary>Kognitive Verhaltenstherapie</summary>
+          <div class="methoden" id="methoden-liste">
+            <div class="klapp">
+              <h4 class="klapp__kopf">Kognitive Verhaltenstherapie</h4>
               <p>Den Zusammenhang von Gedanken, Gefühlen und Verhalten verstehen und gezielt verändern.</p>
-            </details>
-            <details class="methode">
-              <summary>Schematherapie</summary>
+            </div>
+            <div class="klapp">
+              <h4 class="klapp__kopf">Schematherapie</h4>
               <p>Früh entstandene Erlebens- und Verhaltensmuster verstehen, die dahinterliegenden Bedürfnisse erkunden und einen hilfreichen Umgang mit inneren Anteilen entwickeln.</p>
-            </details>
-            <details class="methode">
-              <summary>Dialektisch-Behaviorale Therapie (DBT)</summary>
+            </div>
+            <div class="klapp">
+              <h4 class="klapp__kopf">Dialektisch-Behaviorale Therapie (DBT)</h4>
               <p>Mit intensiven Gefühlen und Anspannung umgehen lernen, unterschiedliche Perspektiven miteinander verbinden und neue Wege finden.</p>
-            </details>
-            <details class="methode">
-              <summary>Akzeptanz- und Commitmenttherapie (ACT)</summary>
+            </div>
+            <div class="klapp">
+              <h4 class="klapp__kopf">Akzeptanz- und Commitmenttherapie (ACT)</h4>
               <p>Gedanken und Gefühle achtsam wahrnehmen und annehmen, persönliche Werte erkunden und das eigene Leben entsprechend gestalten.</p>
-            </details>
-            <details class="methode">
-              <summary>Expositionstherapie</summary>
+            </div>
+            <div class="klapp">
+              <h4 class="klapp__kopf">Expositionstherapie</h4>
               <p>Sich schrittweise gefürchteten Situationen stellen, neue Erfahrungen machen und lernen, mit aufkommenden Gefühlen und Anspannungen umzugehen.</p>
-            </details>
+            </div>
           </div>
+          <button class="btn btn--mehr" type="button" aria-expanded="true" aria-controls="methoden-liste" hidden>Mehr erfahren</button>
           <p class="methoden__schluss">Die Auswahl der Methoden richtet sich nach Ihren Anliegen, Bedürfnissen und der therapeutischen Indikation. Dabei entscheiden wir gemeinsam, was für Sie passend und hilfreich ist.</p>
         </div>
       </div>
     </section>
 
-    <section class="abschnitt abschnitt--sand" aria-label="Haltung und Beziehung">
+    <section class="abschnitt" aria-label="Haltung und Beziehung">
       <div class="container paar">
         <div>
           <h3 class="titel">Transkulturelle Perspektive</h3>
@@ -149,7 +150,7 @@
       </div>
     </section>
 
-    <section class="abschnitt" id="behandlungsspektrum" aria-labelledby="themen-titel">
+    <section class="abschnitt abschnitt--sand" id="behandlungsspektrum" aria-labelledby="themen-titel">
       <div class="container">
         <div class="spektrum-reihe">
           <div>
@@ -181,7 +182,7 @@
 
     <!-- ===== Über mich ===== -->
     <div class="kapitel" id="ueber-mich">
-    <section class="abschnitt abschnitt--salbei" aria-labelledby="ich-titel">
+    <section class="abschnitt" aria-labelledby="ich-titel">
       <div class="container">
         <h2 class="kapitel__titel" id="ich-titel">Über mich</h2>
         <div class="ich-reihe">
@@ -217,7 +218,7 @@
 
     <!-- ===== Ablauf und Kosten ===== -->
     <div class="kapitel" id="ablauf-kosten">
-    <section class="abschnitt" aria-labelledby="ablauf-titel">
+    <section class="abschnitt abschnitt--sand" aria-labelledby="ablauf-titel">
       <div class="container">
         <h2 class="kapitel__titel" id="ablauf-titel">Ablauf und Kosten</h2>
         <p class="lead kapitel__lead">Damit Sie vorab wissen, was Sie erwartet und ob mein Angebot zu Ihrer Versicherungssituation passt.</p>
@@ -225,48 +226,37 @@
           <h3 class="titel">Der Weg in die Psychotherapie</h3>
             <p>Der Beginn einer Psychotherapie ist ein persönlicher Schritt. Hier finden Sie einen Überblick darüber, wie der Weg in die Behandlung abläuft.</p>
         </div>
-        <ol class="schritte">
-          <li>
-            <details class="klapp">
-              <summary><h4>Kontaktaufnahme</h4></summary>
-              <p>Sie nehmen unverbindlich Kontakt mit mir auf. Wir klären erste Fragen und vereinbaren einen Termin.</p>
-            </details>
+        <ol class="schritte" id="schritte-liste">
+          <li class="klapp">
+            <h4 class="klapp__kopf">Kontaktaufnahme</h4>
+            <p>Sie nehmen unverbindlich Kontakt mit mir auf. Wir klären erste Fragen und vereinbaren einen Termin.</p>
           </li>
-          <li>
-            <details class="klapp">
-              <summary><h4>Kostenklärung</h4></summary>
-              <p>Sie klären die Kostenübernahme mit Ihrer Versicherung oder Beihilfe. Alternativ können Sie die Kosten selbst tragen.</p>
-            </details>
+          <li class="klapp">
+            <h4 class="klapp__kopf">Kostenklärung</h4>
+            <p>Sie klären die Kostenübernahme mit Ihrer Versicherung oder Beihilfe. Alternativ können Sie die Kosten selbst tragen.</p>
           </li>
-          <li>
-            <details class="klapp">
-              <summary><h4>Erstgespräch</h4></summary>
-              <p>Wir lernen uns kennen, besprechen Ihr Anliegen und schauen gemeinsam, ob eine Psychotherapie für Ihr Anliegen passend ist.</p>
-            </details>
+          <li class="klapp">
+            <h4 class="klapp__kopf">Erstgespräch</h4>
+            <p>Wir lernen uns kennen, besprechen Ihr Anliegen und schauen gemeinsam, ob eine Psychotherapie für Ihr Anliegen passend ist.</p>
           </li>
-          <li>
-            <details class="klapp">
-              <summary><h4>Probatorische Sitzungen und Diagnostik</h4></summary>
-              <p>Wir nehmen uns Zeit, Ihre Beschwerden und Lebenssituation genauer zu verstehen, Therapieziele zu entwickeln und zu prüfen, ob eine Zusammenarbeit für beide Seiten passt.</p>
-            </details>
+          <li class="klapp">
+            <h4 class="klapp__kopf">Probatorische Sitzungen und Diagnostik</h4>
+            <p>Wir nehmen uns Zeit, Ihre Beschwerden und Lebenssituation genauer zu verstehen, Therapieziele zu entwickeln und zu prüfen, ob eine Zusammenarbeit für beide Seiten passt.</p>
           </li>
-          <li>
-            <details class="klapp">
-              <summary><h4>Beginn der Psychotherapie</h4></summary>
-              <p>Gemeinsam entwickeln wir einen individuellen Behandlungsplan und beginnen die therapeutische Arbeit.</p>
-            </details>
+          <li class="klapp">
+            <h4 class="klapp__kopf">Beginn der Psychotherapie</h4>
+            <p>Gemeinsam entwickeln wir einen individuellen Behandlungsplan und beginnen die therapeutische Arbeit.</p>
           </li>
-          <li>
-            <details class="klapp">
-              <summary><h4>Therapieverlauf und Abschluss</h4></summary>
-              <p>Wir reflektieren regelmäßig die Fortschritte und passen die Behandlung bei Bedarf an. Ziel ist es, hilfreiche Strategien zu festigen und Ihre Selbstständigkeit zu stärken.</p>
-            </details>
+          <li class="klapp">
+            <h4 class="klapp__kopf">Therapieverlauf und Abschluss</h4>
+            <p>Wir reflektieren regelmäßig die Fortschritte und passen die Behandlung bei Bedarf an. Ziel ist es, hilfreiche Strategien zu festigen und Ihre Selbstständigkeit zu stärken.</p>
           </li>
         </ol>
+        <button class="btn btn--mehr" type="button" aria-expanded="true" aria-controls="schritte-liste" hidden>Mehr erfahren</button>
       </div>
     </section>
 
-    <section class="abschnitt abschnitt--sand" id="kosten" aria-labelledby="kostentitel">
+    <section class="abschnitt abschnitt--drei" id="kosten" aria-labelledby="kostentitel">
       <div class="container">
         <div class="abschnitt__kopf">
           <h3 class="titel" id="kostentitel">Kosten und Kostenerstattung</h3>
